@@ -14,6 +14,7 @@ import { drinkPageHref, drinkRedirectTarget, removedDrinkRedirects, sizeAnchor }
 import { correctionMailto, siteUrl } from "@/lib/site";
 import { drinkFacts, type DrinkFact } from "@/lib/drink-facts";
 import { averageSugarPer100Ml, categoryPeers, dailySugarShare, dgeSugarConsensusUrl, lowSugarMaxPer100Ml, sugarFreeMaxPer100Ml, sugarLevel, swapAlternatives } from "@/lib/sugar-context";
+import { formatCents, sugarTax, sugarTaxCaveat, sugarTaxCaveatText, sugarTaxCentsPerLiter, sugarTaxPerPackageCents } from "@/lib/sugar-tax";
 import { scaleMax } from "@/lib/drink-summary";
 import { SugarCubesGraphic } from "@/components/sugar-cubes-graphic";
 import { SwapCalculator, type SwapOption } from "@/components/swap-calculator";
@@ -174,6 +175,7 @@ export default async function DrinkDetailPage({ params }: PageProps) {
           <SugarScale value={drink.sugarPer100Ml} average={categoryAverage} categoryName={categoryName} max={scaleMax()} freeMax={sugarFreeMaxPer100Ml} lowMax={lowSugarMaxPer100Ml} />
         </div>
         <DrinkFactsList facts={facts} isSugarFree={drink.sugarPer100Ml <= 0.5} categoryName={categoryName} categoryHref={categoryHref} />
+        <SugarTaxNotice drink={drink} />
       </section>
 
       {family.length > 1 && <PackageSizes drinks={family} currentId={drink.id} lead={sizesFact?.text ?? null} />}
@@ -320,6 +322,34 @@ function PackageSizes({ drinks, currentId, lead }: { drinks: Drink[]; currentId:
         </table>
       </div>
     </section>
+  );
+}
+
+function SugarTaxNotice({ drink }: { drink: Drink }) {
+  const caveat = sugarTaxCaveat(drink);
+  const rate = sugarTaxCentsPerLiter(drink.sugarPer100Ml);
+  const perPackage = drink.sizeMl ? sugarTaxPerPackageCents(drink.sugarPer100Ml, drink.sizeMl) : null;
+  const matchingTier = sugarTax.tiers.find((tier) => drink.sugarPer100Ml >= tier.minPer100Ml);
+  const lowestThreshold = sugarTax.tiers[sugarTax.tiers.length - 1].minPer100Ml;
+
+  let text: string;
+  if (caveat) {
+    text = sugarTaxCaveatText[caveat];
+  } else if (rate > 0 && matchingTier) {
+    text = `${formatCents(rate)} pro Liter${perPackage !== null ? ` (${formatCents(perPackage)} für ${sizeLabel(drink)})` : ""} – Satz ab ${formatNumber(matchingTier.minPer100Ml)} g Zucker pro 100 ml.`;
+  } else {
+    text = `0 ct – unter ${formatNumber(lowestThreshold)} g Zucker pro 100 ml voraussichtlich nicht betroffen.`;
+  }
+
+  return (
+    <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-hair bg-mist px-4 py-3 text-sm">
+      <p className="text-slate">
+        <strong className="font-semibold text-ink">Geplante Zuckersteuer:</strong> {text}
+      </p>
+      <Link href="/de/zuckersteuer" className="inline-flex shrink-0 items-center gap-1 font-semibold underline decoration-smoke underline-offset-4 hover:decoration-ink">
+        Zuckersteuer-Rechner <ArrowRight size={14} aria-hidden="true" />
+      </Link>
+    </div>
   );
 }
 

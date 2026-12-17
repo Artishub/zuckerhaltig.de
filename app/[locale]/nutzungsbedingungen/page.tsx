@@ -1,6 +1,9 @@
 import { pageMetadata } from "@/lib/site";
 
-export const metadata = pageMetadata("Nutzungsbedingungen", "Nutzungsbedingungen für Zuckerhaltig.de: Hinweise zur Verwendung der Getränkedaten, zu möglichen Rezepturänderungen und zur Prüfung aktueller Verpackungsangaben.", "/de/nutzungsbedingungen");
+export const metadata = {
+  ...pageMetadata("Nutzungsbedingungen", "Nutzungsbedingungen für Zuckerhaltig.de: Hinweise zur Verwendung der Getränkedaten, zu möglichen Rezepturänderungen und zur Prüfung aktueller Verpackungsangaben.", "/de/nutzungsbedingungen"),
+  robots: { index: false, follow: true },
+};
 
 export default function TermsPage() {
   return (

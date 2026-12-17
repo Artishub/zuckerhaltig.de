@@ -6,9 +6,10 @@ import { drinks, packageEnergyKcal, uniqueProductRepresentatives, type Drink } f
 import { drinkPageHref } from "@/lib/page-routing";
 import { brandName, categoryName, formatNumber } from "@/lib/seo-drinks";
 import { pageMetadata } from "@/lib/site";
+import { drinkListJsonLd } from "@/lib/structured-data";
 
 export const metadata = pageMetadata(
-  "Kalorien in Getränken: Cola, Red Bull, Fanta im Vergleich",
+  "Kalorien in Getränken im Vergleich",
   "Kalorien von Cola, Energy Drinks, Limonaden und Eistee pro 100 ml und pro Packung. Mit Anteil der Kalorien aus Zucker und Quellen auf jeder Produktseite.",
   "/de/rankings/kalorien-getraenke",
 );
@@ -42,9 +43,11 @@ export default function CalorieRankingPage() {
   const zeroCount = withEnergy.filter((drink) => (kcalPer100(drink) ?? 0) <= 4).length;
   const caloricShares = withEnergy.filter((drink) => (kcalPer100(drink) ?? 0) > 4).map(sugarEnergyShare).filter((share): share is number => share !== null);
   const averageShare = caloricShares.length ? Math.round(caloricShares.reduce((sum, share) => sum + share, 0) / caloricShares.length) : null;
+  const jsonLd = drinkListJsonLd({ name: "Kalorien in Getränken", path: "/de/rankings/kalorien-getraenke", drinks: ranked });
 
   return (
     <main className="pb-24">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <PageHero
         title="Kalorien in Getränken"
         text={`${withEnergy.length} Getränke mit Kalorienangabe. ${zeroCount} davon haben höchstens 4 kcal pro 100 ml.${averageShare !== null ? ` Bei den übrigen stammen im Schnitt ${averageShare} % der Kalorien aus Zucker.` : ""}`}

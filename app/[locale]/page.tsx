@@ -16,7 +16,7 @@ import styles from "@/components/ui/ui.module.css";
 // Rebuild hourly so "Heute im Blick" switches to the next drink each day.
 export const revalidate = 3600;
 
-export const metadata = pageMetadata("Zucker in Getränken: Cola, Eistee, Energy Drinks", "Wie viel Zucker hat dein Getränk? Vergleiche Cola, Energy Drinks, Eistee, Saft und Limo pro 100 ml, pro Packung und als Zuckerwürfel.", "/de");
+export const metadata = pageMetadata("Zucker in Getränken: Cola, Eistee & Co.", "Wie viel Zucker hat dein Getränk? Vergleiche Cola, Energy Drinks, Eistee, Saft und Limo pro 100 ml, pro Packung und als Zuckerwürfel.", "/de");
 
 const popularIds = [
   "coca-cola-classic-500",

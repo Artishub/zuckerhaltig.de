@@ -88,6 +88,8 @@ export const removedDrinkRedirects: Record<string, string> = {
   "sunkist-grape-330": "/de/kategorien/softdrink",
   "fanta-apple-330": "/de/marken/fanta",
   "fanta-mango-330": "/de/marken/fanta",
+  "fanta-pineapple-330": "/de/marken/fanta",
+  "mountain-dew-voltage-330": "/de/kategorien/softdrink",
   "a-w-cream-soda-355": "/de/kategorien/softdrink",
   "club-mate-cola-zero-330": "/de/wissen/cola-zucker-pro-100ml",
   "pfanner-eistee-himbeere-500": "/de/wissen/eistee-zucker-im-alltag",

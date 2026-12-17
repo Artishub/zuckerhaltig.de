@@ -42,7 +42,7 @@ const faq = [
 ];
 
 export const metadata = pageMetadata(
-  "Zuckersteuer 2027: Rechner und betroffene Getränke",
+  "Zuckersteuer 2027: Rechner & Getränke",
   `Die geplante Zuckersteuer: ${low.centsPerLiter} ct pro Liter ab ${low.minPer100Ml} g, ${high.centsPerLiter} ct ab ${high.minPer100Ml} g Zucker pro 100 ml. Rechner und Liste, welche Getränke betroffen wären.`,
   "/de/zuckersteuer",
   { image: { src: "/de/zuckersteuer/opengraph-image", alt: "Zuckersteuer: Steuersätze nach Zucker pro 100 ml", width: 1200, height: 630 } },

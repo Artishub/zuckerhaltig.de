@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     ...pageMetadata(
       snippet?.title ?? `${brand.name}: Zucker und Produkte vergleichen`,
-      snippet?.description ?? `${page.intro} Werte pro 100 ml, pro Packung und als Zuckerwürfel. ${page.metaDescription ?? "Mit Produktseiten, Packungsgrößen und Quellen."}`,
+      snippet?.description ?? page.intro,
       `/de/marken/${brandId}`,
     ),
     ...(snippet && { title: { absolute: snippet.title } }),

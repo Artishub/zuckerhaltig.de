@@ -1,0 +1,37 @@
+# Zuckerhaltig.de
+
+> Unabhängige deutsche Datenbank für Zucker und Nährwerte in Getränken – pro 100 ml, pro Packung und umgerechnet in Zuckerwürfel (1 Würfel = 3 g), jeweils mit Quelle und Prüfdatum.
+
+## Zentrale Einstiege
+
+- [Startseite](https://www.zuckerhaltig.de/de): Suche, Kategorie-Übersicht und tagesaktueller Überblick.
+- [Getränke-Datenbank](https://www.zuckerhaltig.de/de/getraenke): Alle Getränke nach Marke, Kategorie, Gebindegröße und Zuckergehalt filtern.
+- [Zuckersteuer-Rechner 2027](https://www.zuckerhaltig.de/de/zuckersteuer): Geplante Steuersätze ab 5 g und 8 g Zucker pro 100 ml, betroffene Getränke und Rechner.
+- [Zuckerrechner](https://www.zuckerhaltig.de/de/zuckerrechner): Zucker pro Flasche/Dose und Zuckerwürfel aus 100-ml-Angaben berechnen.
+- [Kategorien](https://www.zuckerhaltig.de/de/kategorien) & [Marken](https://www.zuckerhaltig.de/de/marken): Übersicht nach Getränkeart und Hersteller.
+- [FAQ](https://www.zuckerhaltig.de/de/faq) & [Über & Methodik](https://www.zuckerhaltig.de/de/ueber): Quellenregeln, Rechenlogik und Einordnung (WHO/DGE 50 g Orientierung).
+
+## Wissen & Vergleiche
+
+- [Cola Zucker pro 100 ml](https://www.zuckerhaltig.de/de/wissen/cola-zucker-pro-100ml)
+- [Cola Zero, Light und Classic im Vergleich](https://www.zuckerhaltig.de/de/wissen/cola-zero-light-und-klassisch)
+- [Bekannte Softdrinks im Zuckervergleich](https://www.zuckerhaltig.de/de/wissen/bekannte-softdrinks-im-zuckervergleich)
+- [Zucker pro 100 ml verstehen](https://www.zuckerhaltig.de/de/wissen/zucker-pro-100ml-verstehen)
+- [Energy Drinks: Zucker vergleichen](https://www.zuckerhaltig.de/de/wissen/energy-drinks-zucker-vergleichen)
+- [Eistee: Zucker im Alltag](https://www.zuckerhaltig.de/de/wissen/eistee-zucker-im-alltag)
+- [Saft und Fruchtzucker](https://www.zuckerhaltig.de/de/wissen/saft-ist-nicht-automatisch-zuckerarm)
+
+## Rankings & Direktvergleiche
+
+- [Zuckerreichste Getränke](https://www.zuckerhaltig.de/de/rankings/zuckerreichste-getraenke)
+- [Zuckerarme Softdrinks](https://www.zuckerhaltig.de/de/rankings/zuckerarme-softdrinks)
+- [Zuckerfreie Getränke](https://www.zuckerhaltig.de/de/rankings/zuckerfreie-getraenke)
+- [Kalorien in Getränken](https://www.zuckerhaltig.de/de/rankings/kalorien-getraenke)
+- [Coca-Cola vs. Pepsi](https://www.zuckerhaltig.de/de/vergleiche/coca-cola-vs-pepsi-zucker)
+- [Red Bull vs. Monster](https://www.zuckerhaltig.de/de/vergleiche/red-bull-vs-monster-zucker)
+- [Fanta vs. Sprite](https://www.zuckerhaltig.de/de/vergleiche/fanta-vs-sprite-zucker)
+- [Spezi vs. Mezzo Mix](https://www.zuckerhaltig.de/de/vergleiche/spezi-vs-mezzo-mix-zucker)
+
+## Datenhinweis
+
+Alle Werte basieren auf Hersteller-, Händler- oder Etikettangaben und werden auf den Produktseiten mit Quelle und Prüfdatum ausgewiesen. Maßgeblich bleibt stets das aktuelle Produktetikett.
