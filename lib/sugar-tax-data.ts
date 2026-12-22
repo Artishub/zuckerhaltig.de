@@ -3,7 +3,7 @@ import { categories } from "@/lib/data/categories";
 import { drinks, uniqueProductRepresentatives, type Drink } from "@/lib/data/drinks";
 import { drinkPageHref } from "@/lib/page-routing";
 import { searchIndexableDrinkIds } from "@/lib/seo-index";
-import { sugarTax, sugarTaxCaveat, sugarTaxCentsPerLiter, sugarTaxPerPackageCents, sugarTaxTier } from "@/lib/sugar-tax";
+import { sugarTaxCaveat, sugarTaxCentsPerLiter, sugarTaxPerPackageCents, sugarTaxRate, sugarTaxTiersAscending } from "@/lib/sugar-tax";
 
 // Server-side tables for the sugar tax page. Kept apart from lib/sugar-tax.ts so the client calculator does not bundle the drink data.
 
@@ -65,14 +65,18 @@ export function popularTaxRows() {
 
 export function tierCounts() {
   const items = products().filter((drink) => !sugarTaxCaveat(drink));
-  const count = (tier: ReturnType<typeof sugarTaxTier>) => items.filter((drink) => sugarTaxTier(drink.sugarPer100Ml) === tier).length;
-  return { total: items.length, none: count("none"), low: count("low"), high: count("high") };
+  const none = items.filter((drink) => !sugarTaxRate(drink.sugarPer100Ml)).length;
+  const tiers = sugarTaxTiersAscending.map((tier) => ({
+    ...tier,
+    count: items.filter((drink) => sugarTaxRate(drink.sugarPer100Ml) === tier).length,
+  }));
+  return { total: items.length, none, taxed: items.length - none, tiers };
 }
 
 // Drinks just under a threshold: 0.5 g less per 100 ml than the line or closer.
 export function nearThreshold(limit = 8) {
   const items = products().filter((drink) => !sugarTaxCaveat(drink)).filter(hasSize);
-  return sugarTax.tiers.map((tier) => ({
+  return sugarTaxTiersAscending.map((tier) => ({
     threshold: tier.minPer100Ml,
     rows: items
       .filter((drink) => drink.sugarPer100Ml < tier.minPer100Ml && drink.sugarPer100Ml >= tier.minPer100Ml - 0.5)

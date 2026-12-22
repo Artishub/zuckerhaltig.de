@@ -1,46 +1,44 @@
 import type { Drink } from "@/lib/data/drinks";
 
-// Planned German sugar tax on drinks. Every rule lives here; the page, the calculator and the tables read from it.
+// German sugar tax on drinks. Every rule lives here; the page, the calculator and the tables read from it.
 // Update `status`, `statusDate` and `sources` whenever the legislative process moves on.
 export const sugarTax = {
-  statusDate: "2026-10-14",
-  status: "Das Kabinett hat die Zuckersteuer am 14. Oktober als Formulierungshilfe für die Koalitionsfraktionen beschlossen. Jetzt berät der Bundestag. Ein Gesetz gibt es noch nicht.",
-  startDate: "2027-07-01",
-  // Ordered from the highest threshold down.
+  statusDate: "2026-12-18",
+  status: "Der Bundestag hat die Zuckersteuer am 27. November 2026 beschlossen, der Bundesrat hat sie am 18. Dezember 2026 gebilligt.",
+  startDate: "2028-01-01",
+  // Ordered from the highest threshold down (§ 3 ZGStG in the Bundestag's decision).
   tiers: [
-    { minPer100Ml: 8, centsPerLiter: 32 },
-    { minPer100Ml: 5, centsPerLiter: 26 },
-  ],
-  smallProducerMaxLiters: 1_000_000,
-  revenueEuro: [
-    { year: 2027, amount: 690_000_000 },
-    { year: 2028, amount: 925_000_000 },
+    { minPer100Ml: 9, centsPerLiter: 35 },
+    { minPer100Ml: 7, centsPerLiter: 30 },
+    { minPer100Ml: 5, centsPerLiter: 25 },
   ],
   exemptions: [
     "Getränke mit Süßungsmitteln statt Zucker, zum Beispiel Zero und Light",
-    "reine Frucht- und Obstsäfte",
-    "alkoholfreies Bier, alkoholfreie Biermischgetränke, alkoholfreier Wein und Sekt",
-    "Drinks auf Basis von Soja, Nüssen, Samen oder Getreide",
-    "kleine Hersteller (berichtet werden bis 1 Million Liter im Jahr; die Befreiung braucht noch eine Genehmigung der EU)",
+    "Frucht- und Gemüsesäfte sowie Saftschorlen aus Saft und Wasser ohne Zuckerzusatz",
+    "Milch sowie Hafer- und Reisdrinks",
+    "alkoholfreie Alternativen bis 1,2 % Alkohol, zum Beispiel alkoholfreies Bier, Wein und Sekt",
+    "kleine Hersteller bis 70.000 Liter im Jahr; bis 1 Million Liter erst, wenn die EU-Kommission zustimmt",
   ],
   sources: [
-    { label: "Pharmazeutische Zeitung: Kabinett beschließt Zuckersteuer", url: "https://www.pharmazeutische-zeitung.de/kabinett-beschliesst-zuckersteuer-171099/" },
-    { label: "Dr. Web: Kabinett beschließt 26 und 32 Cent je Liter", url: "https://www.drweb.de/zuckersteuer-kabinett-26-32-cent-befreiung/" },
-    { label: "ZDFheute: Bundesregierung einigt sich", url: "https://www.zdfheute.de/politik/deutschland/zuckersteuer-einigung-bundesregierung-100.html" },
-    { label: "Handelsblatt: Koalition legt Streit um Zuckersteuer bei", url: "https://www.handelsblatt.com/politik/deutschland/bundespolitik-koalition-legt-streit-um-zuckersteuer-bei/100137034.html" },
-    { label: "dpa-AFX via onvista: Koalition legt Streit über Zuckersteuer bei", url: "https://www.onvista.de/news/2026/10-13-roundup-koalition-legt-streit-ueber-zuckersteuer-bei-0-10-26563718" },
+    { label: "Gesetzesbeschluss des Bundestags, Bundesrat-Drucksache 688/26", url: "https://dserver.bundestag.de/brd/2026/0688-26.pdf" },
+    { label: "Bundesregierung: Bundesrat billigt die Zuckergetränkesteuer", url: "https://www.bundesregierung.de/breg-de/aktuelles/zuckergetraenkesteuer-2457018" },
+    { label: "Bundesrat kompakt: Sitzung am 18. Dezember 2026", url: "https://www.bundesrat.de/DE/plenum/bundesrat-kompakt/26/1071/1071-node.html" },
+    { label: "DIHK: Zuckergetränkesteuer ab 2028 vorgesehen", url: "https://www.dihk.de/de/serviceportal/fuer-gewerbetreibende-unternehmer/recht-regeln-und-sicherheit/getraenke-und-verpackungen-zuckergetraenkesteuer-ab-2028-vorgesehen-194604" },
   ],
 } as const;
 
-export type SugarTaxTier = "none" | "low" | "high";
+export type SugarTaxRate = (typeof sugarTax.tiers)[number];
 
-export function sugarTaxCentsPerLiter(sugarPer100Ml: number) {
-  return sugarTax.tiers.find((tier) => sugarPer100Ml >= tier.minPer100Ml)?.centsPerLiter ?? 0;
+// The tier a drink falls into, or undefined below the lowest threshold.
+export function sugarTaxRate(sugarPer100Ml: number): SugarTaxRate | undefined {
+  return sugarTax.tiers.find((tier) => sugarPer100Ml >= tier.minPer100Ml);
 }
 
-export function sugarTaxTier(sugarPer100Ml: number): SugarTaxTier {
-  const rate = sugarTaxCentsPerLiter(sugarPer100Ml);
-  return rate === 0 ? "none" : rate === sugarTax.tiers[0].centsPerLiter ? "high" : "low";
+// Tiers from the lowest threshold up, as the page lists them.
+export const sugarTaxTiersAscending = [...sugarTax.tiers].reverse();
+
+export function sugarTaxCentsPerLiter(sugarPer100Ml: number) {
+  return sugarTaxRate(sugarPer100Ml)?.centsPerLiter ?? 0;
 }
 
 // Tax on one package in cents, rounded to a tenth of a cent.
@@ -48,7 +46,7 @@ export function sugarTaxPerPackageCents(sugarPer100Ml: number, sizeMl: number) {
   return Math.round(sugarTaxCentsPerLiter(sugarPer100Ml) * sizeMl / 100) / 10;
 }
 
-// Categories where our sugar value alone does not decide: pure juice is exempt, milk drinks are not named in the reports.
+// Categories where our sugar value alone does not decide: pure juice is exempt, sweetened milk drinks depend on their tariff number.
 export type SugarTaxCaveat = "juice" | "milk" | null;
 
 export function sugarTaxCaveat(drink: Pick<Drink, "categoryId">): SugarTaxCaveat {
@@ -59,7 +57,7 @@ export function sugarTaxCaveat(drink: Pick<Drink, "categoryId">): SugarTaxCaveat
 
 export const sugarTaxCaveatText: Record<Exclude<SugarTaxCaveat, null>, string> = {
   juice: "Reiner Saft ist ausgenommen. Fruchtnektar und Fruchtsaftgetränke mit Zuckerzusatz fallen unter die Steuer.",
-  milk: "Ob Milchgetränke betroffen sind, nennen die Berichte bisher nicht.",
+  milk: "Milch ist ausgenommen. Ob ein gesüßtes Milchmischgetränk unter die Steuer fällt, hängt von seiner Zolltarifnummer ab.",
 };
 
 export function formatCents(cents: number) {

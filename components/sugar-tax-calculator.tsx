@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { RotateCcw, Search } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
-import { formatCents, sugarTax, sugarTaxCaveatText, sugarTaxCentsPerLiter, sugarTaxPerPackageCents, type SugarTaxCaveat } from "@/lib/sugar-tax";
+import { formatCents, sugarTax, sugarTaxCaveatText, sugarTaxCentsPerLiter, sugarTaxPerPackageCents, sugarTaxRate, type SugarTaxCaveat } from "@/lib/sugar-tax";
 
 export type TaxCalculatorItem = {
   id: string;
@@ -137,9 +137,10 @@ function Field({ id, label, unit, value, onChange, placeholder, error }: { id: s
 function Result({ sugar, size, picked }: { sugar: number; size: number; picked: TaxCalculatorItem | null }) {
   const rate = sugarTaxCentsPerLiter(sugar);
   const perPackage = sugarTaxPerPackageCents(sugar, size);
-  const [high, low] = sugarTax.tiers;
   // Distance to the next lower tier: how much less sugar per 100 ml would change the rate.
-  const nextLower = sugar >= high.minPer100Ml ? { gap: sugar - high.minPer100Ml, rate: low.centsPerLiter } : sugar >= low.minPer100Ml ? { gap: sugar - low.minPer100Ml, rate: 0 } : null;
+  const tier = sugarTaxRate(sugar);
+  const lowerTier = tier ? sugarTax.tiers[sugarTax.tiers.indexOf(tier) + 1] : undefined;
+  const nextLower = tier ? { gap: sugar - tier.minPer100Ml, rate: lowerTier?.centsPerLiter ?? 0 } : null;
   const caveat = picked?.caveat ?? null;
 
   return (

@@ -394,7 +394,7 @@ function metaDescription(slug: string, fallback: string) {
 function relatedLinks(slug: string) {
   const links: Record<string, { href: string; label: string; description: string }[]> = {
     "bekannte-softdrinks-im-zuckervergleich": [
-      { href: "/de/zuckersteuer", label: "Zuckersteuer-Rechner 2027", description: "Welcher Steuersatz auf Cola, Fanta, Sprite und Spezi käme." },
+      { href: "/de/zuckersteuer", label: "Zuckersteuer-Rechner 2028", description: "Welcher Steuersatz auf Cola, Fanta, Sprite und Spezi kommt." },
       { href: "/de/marken/pepsi", label: "Pepsi-Sorten im Überblick", description: "Pepsi Original, Zero Zucker und Varianten nach Zucker pro 100 ml." },
       { href: "/de/wissen/sugar-light-weniger-zucker-natuerlicher-geschmack", label: "Sugar Light & weniger Zucker", description: "Wie zuckerreduzierte Rezepturen im Vergleich abschneiden." },
       { href: "/de/wissen/getraenkeetiketten-naehrwerttabelle-verstehen", label: "Getränkeetiketten lesen", description: "Nährwerttabelle, Portionsgrößen und Zutaten richtig einordnen." },
@@ -406,7 +406,7 @@ function relatedLinks(slug: string) {
       { href: "/de/wissen/sugar-light-weniger-zucker-natuerlicher-geschmack", label: "Weniger Zucker im Alltag", description: "Zuckerarme Alternativen ohne reinen Süßstoff-Fokus." },
     ],
     "energy-drinks-zucker-vergleichen": [
-      { href: "/de/zuckersteuer", label: "Zuckersteuer auf Energy Drinks", description: "Welcher Steuersatz ab Juli 2027 auf welche Dose käme." },
+      { href: "/de/zuckersteuer", label: "Zuckersteuer auf Energy Drinks", description: "Welcher Steuersatz ab Januar 2028 auf welche Dose käme." },
       { href: "/de/vergleiche/red-bull-vs-monster-zucker", label: "Red Bull vs. Monster", description: "Die beiden größten Marken direkt nach Zucker gegenüberstellen." },
       { href: "/de/getraenke/red-bull-energy-drink-250", label: "Red Bull Energy Drink", description: "Zucker und Nährwerte der 250-ml-Dose ansehen." },
     ],
@@ -429,7 +429,7 @@ function relatedLinks(slug: string) {
       { href: "/de/getraenke/granini-trinkgenuss-orange-1000", label: "granini Trinkgenuss Orange", description: "Ein Beispiel für Zuckerwerte in Saftprodukten." },
     ],
     "eistee-zucker-im-alltag": [
-      { href: "/de/zuckersteuer", label: "Zuckersteuer auf Eistee", description: "Welche Eistees über 5 oder 8 g Zucker pro 100 ml liegen." },
+      { href: "/de/zuckersteuer", label: "Zuckersteuer auf Eistee", description: "Welche Eistees über 5, 7 oder 9 g Zucker pro 100 ml liegen." },
       { href: "/de/marken/fuze-tea", label: "Fuze Tea vergleichen", description: "Sorten und Packungsgrößen der Marke nach Zucker ansehen." },
       { href: "/de/wissen/packungsgroesse-entscheidet", label: "Packungsgröße prüfen", description: "Warum große Flaschen trotz moderater 100-ml-Werte relevant sind." },
       { href: "/de/wissen/kombucha-probiotische-getraenke-zucker", label: "Kombucha & Zucker", description: "Wie viel Zucker in fermentierten Getränken und Kombucha steckt." },
