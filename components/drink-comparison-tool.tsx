@@ -295,7 +295,7 @@ function sizeLabel(drink: Drink) {
   return drink.sizeMl ? `${drink.sizeMl} ml` : "Größe offen";
 }
 
-// Shares the current comparison URL (?drinks=a,b,…). Comparison URLs are noindex via middleware.
+// Shares the current comparison URL (?drinks=a,b,…). Comparison URLs are noindex via proxy.ts.
 function ShareButton() {
   const [copied, setCopied] = useState(false);
 

@@ -3,7 +3,7 @@ import { drinkRedirectFor } from "@/lib/drink-redirects";
 import { apexRedirectTarget, canonicalOrigin, requestHost } from "@/lib/host-redirects";
 import { isNoindexUrl } from "@/lib/noindex-urls";
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
 
   if (requestHost(request.headers) === "zuckerhaltig.de") {
