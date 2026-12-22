@@ -33,7 +33,7 @@ function toRow(drink: Drink & { sizeMl: number }): TaxRow {
 
 const hasSize = (drink: Drink): drink is Drink & { sizeMl: number } => Boolean(drink.sizeMl);
 
-// One entry per recipe; juice and milk drinks are counted apart because our sugar value alone does not decide.
+// One entry per recipe; juice, spritzers and milk drinks are counted apart because our sugar value alone does not decide.
 function products() {
   return uniqueProductRepresentatives(drinks);
 }

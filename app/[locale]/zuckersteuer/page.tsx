@@ -30,11 +30,11 @@ const faq = [
     answer: `${sugarTaxTiersAscending.map((tier) => `${tier.centsPerLiter} Cent pro Liter ab ${tier.minPer100Ml} g`).join(", ")} Zucker pro 100 ml. Unter ${lowest.minPer100Ml} g fällt keine Steuer an.`,
   },
   {
-    question: "Sind Zero- und Light-Getränke betroffen?",
-    answer: "Nein. Getränke, die mit Süßungsmitteln statt Zucker gesüßt sind, sind ausgenommen.",
+    question: "Fällt auf Cola Zero Zuckersteuer an?",
+    answer: `Nein. Die Steuer richtet sich nach dem Zuckergehalt und beginnt bei ${lowest.minPer100Ml} g pro 100 ml, Coca-Cola Zero Sugar hat 0 g. Dasselbe gilt für andere Zero- und Light-Getränke mit Süßungsmitteln statt Zucker.`,
   },
   {
-    question: "Wird Saft besteuert?",
+    question: "Werden Saft und Apfelschorle besteuert?",
     answer: "Reine Frucht- und Gemüsesäfte sind ausgenommen, ebenso Saftschorlen aus Saft und Wasser ohne Zuckerzusatz. Fruchtnektar und Fruchtsaftgetränke mit Zuckerzusatz fallen unter die Steuer.",
   },
   {
@@ -96,7 +96,7 @@ export default function SugarTaxPage() {
         <SugarTaxCalculator items={calculatorItems()} />
       </Section>
 
-      <Section id="betroffen" title="Welche Getränke betroffen wären" lead={`Von ${counts.total} Getränken in unserer Datenbank (ohne Saft und Milchgetränke) liegen ${taxedShare}\u00a0% über der Grenze.`}>
+      <Section id="betroffen" title="Welche Getränke betroffen sind" lead={`Von ${counts.total} Getränken in unserer Datenbank (ohne Saft, Schorle und Milchgetränke) liegen ${taxedShare}\u00a0% über der Grenze.`}>
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           <Stat value={counts.none} label={`unter ${lowest.minPer100Ml} g, keine Steuer`} />
           {counts.tiers.map((tier) => (
@@ -131,7 +131,7 @@ export default function SugarTaxPage() {
             </li>
           ))}
         </ul>
-        <p className="mt-4 text-sm leading-6 text-slate">Saft fehlt hier: Reiner Saft ist ausgenommen, Nektar nicht, und unsere Kategorie unterscheidet das nicht. Kleine Hersteller wären ausgenommen; ihre Mengen kennen wir nicht.</p>
+        <p className="mt-4 text-sm leading-6 text-slate">Saft und Schorle fehlen hier: Ohne Zuckerzusatz sind sie ausgenommen, mit Zuckerzusatz nicht, und unsere Kategorien unterscheiden das nicht. Kleine Hersteller sind ausgenommen; ihre Mengen kennen wir nicht.</p>
       </Section>
 
       <Section id="fragen" title="Fragen zur Zuckersteuer">

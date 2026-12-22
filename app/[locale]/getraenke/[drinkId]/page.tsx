@@ -337,15 +337,15 @@ function SugarTaxNotice({ drink }: { drink: Drink }) {
   if (caveat) {
     text = sugarTaxCaveatText[caveat];
   } else if (rate > 0 && matchingTier) {
-    text = `${formatCents(rate)} pro Liter${perPackage !== null ? ` (${formatCents(perPackage)} für ${sizeLabel(drink)})` : ""} – Satz ab ${formatNumber(matchingTier.minPer100Ml)} g Zucker pro 100 ml.`;
+    text = `${formatCents(rate)} pro Liter${perPackage !== null ? ` (${formatCents(perPackage)} für ${sizeLabel(drink)})` : ""}, der Satz ab ${formatNumber(matchingTier.minPer100Ml)} g Zucker pro 100 ml.`;
   } else {
-    text = `0 ct – unter ${formatNumber(lowestThreshold)} g Zucker pro 100 ml voraussichtlich nicht betroffen.`;
+    text = `keine, weil das Getränk unter ${formatNumber(lowestThreshold)} g Zucker pro 100 ml hat.`;
   }
 
   return (
     <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-hair bg-mist px-4 py-3 text-sm">
       <p className="text-slate">
-        <strong className="font-semibold text-ink">Geplante Zuckersteuer:</strong> {text}
+        <strong className="font-semibold text-ink">Zuckersteuer ab {formatDate(sugarTax.startDate)}:</strong> {text}
       </p>
       <Link href="/de/zuckersteuer" className="inline-flex shrink-0 items-center gap-1 font-semibold underline decoration-smoke underline-offset-4 hover:decoration-ink">
         Zuckersteuer-Rechner <ArrowRight size={14} aria-hidden="true" />

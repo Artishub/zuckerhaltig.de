@@ -167,7 +167,7 @@ function Result({ sugar, size, picked }: { sugar: number; size: number; picked: 
       )}
       {caveat && <p className="mt-4 rounded-md border border-hair bg-mist p-4 text-sm leading-6">{sugarTaxCaveatText[caveat]}</p>}
       <p className="mt-auto pt-6 text-sm leading-6 text-slate">
-        Die Steuer soll bei den Herstellern erhoben werden. Wie viel davon im Ladenpreis ankommt, ist offen.
+        Die Steuer wird bei den Herstellern erhoben. Wie viel davon im Ladenpreis ankommt, ist offen.
         {picked && <> <Link href={picked.href} className="font-semibold underline decoration-smoke underline-offset-4 hover:decoration-ink">Zum Getränk</Link></>}
       </p>
     </div>

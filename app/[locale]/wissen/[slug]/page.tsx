@@ -407,7 +407,7 @@ function relatedLinks(slug: string) {
       { href: "/de/wissen/bekannte-softdrinks-im-zuckervergleich", label: "Softdrinks im Zuckervergleich", description: "Cola, Pepsi, Fanta, Sprite und Spezi nebeneinander." },
     ],
     "energy-drinks-zucker-vergleichen": [
-      { href: "/de/zuckersteuer", label: "Zuckersteuer auf Energy Drinks", description: "Welcher Steuersatz ab Januar 2028 auf welche Dose käme." },
+      { href: "/de/zuckersteuer", label: "Zuckersteuer auf Energy Drinks", description: "Welcher Steuersatz ab Januar 2028 auf welche Dose kommt." },
       { href: "/de/vergleiche/red-bull-vs-monster-zucker", label: "Red Bull vs. Monster", description: "Die beiden größten Marken direkt nach Zucker gegenüberstellen." },
       { href: "/de/getraenke/red-bull-energy-drink-250", label: "Red Bull Energy Drink", description: "Zucker und Nährwerte der 250-ml-Dose ansehen." },
     ],
@@ -417,7 +417,7 @@ function relatedLinks(slug: string) {
       { href: "/de/rankings/zuckerfreie-getraenke", label: "Zuckerfreie Getränke", description: "Alle Getränke mit höchstens 0,5 g Zucker pro 100 ml." },
     ],
     "cola-zucker-pro-100ml": [
-      { href: "/de/zuckersteuer", label: "Zuckersteuer auf Cola", description: "Wie viel Steuer auf eine Flasche Cola käme, mit Rechner." },
+      { href: "/de/zuckersteuer", label: "Zuckersteuer auf Cola", description: "Wie viel Steuer auf eine Flasche Cola kommt, mit Rechner." },
       { href: "/de/marken/coca-cola", label: "Coca-Cola-Produkte", description: "Classic, Zero und weitere Varianten nach Zucker pro 100 ml vergleichen." },
       { href: "/de/marken/pepsi", label: "Pepsi-Produkte", description: "Pepsi Original, Zero Zucker und Cherry im Zuckervergleich." },
       { href: "/de/getraenke/coca-cola-classic-500", label: "Coca-Cola Classic 500 ml", description: "53 g Zucker pro 500 ml aus dem 100-ml-Wert berechnen." },
@@ -449,7 +449,7 @@ function relatedLinks(slug: string) {
       { href: "/de/rankings/zuckerfreie-getraenke", label: "Zuckerfreie Getränke", description: "Alle Getränke mit höchstens 0,5 g Zucker pro 100 ml." },
     ],
     "suessstoffe-aspartam-zuckerfreie-getraenke": [
-      { href: "/de/zuckersteuer", label: "Zuckersteuer und Zero-Getränke", description: "Warum Getränke mit Süßungsmitteln nicht besteuert werden sollen." },
+      { href: "/de/zuckersteuer", label: "Zuckersteuer und Zero-Getränke", description: "Warum auf Cola Zero und Light keine Steuer anfällt." },
       { href: "/de/rankings/zuckerfreie-getraenke", label: "Zuckerfreie Getränke vergleichen", description: "Zero- und Light-Produkte ausschließlich nach ihrem Zuckerwert vergleichen." },
       { href: "/de/wissen/getraenkeetiketten-naehrwerttabelle-verstehen", label: "Getränkeetiketten lesen", description: "Zutatenliste, Nährwerte und Packungsgröße richtig einordnen." },
     ],

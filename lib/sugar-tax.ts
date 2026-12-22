@@ -13,7 +13,7 @@ export const sugarTax = {
     { minPer100Ml: 5, centsPerLiter: 25 },
   ],
   exemptions: [
-    "Getränke mit Süßungsmitteln statt Zucker, zum Beispiel Zero und Light",
+    "Getränke mit Süßungsmitteln statt Zucker, zum Beispiel Cola Zero und Cola Light",
     "Frucht- und Gemüsesäfte sowie Saftschorlen aus Saft und Wasser ohne Zuckerzusatz",
     "Milch sowie Hafer- und Reisdrinks",
     "alkoholfreie Alternativen bis 1,2 % Alkohol, zum Beispiel alkoholfreies Bier, Wein und Sekt",
@@ -46,17 +46,19 @@ export function sugarTaxPerPackageCents(sugarPer100Ml: number, sizeMl: number) {
   return Math.round(sugarTaxCentsPerLiter(sugarPer100Ml) * sizeMl / 100) / 10;
 }
 
-// Categories where our sugar value alone does not decide: pure juice is exempt, sweetened milk drinks depend on their tariff number.
-export type SugarTaxCaveat = "juice" | "milk" | null;
+// Categories where our sugar value alone does not decide: juice and spritzers are exempt without added sugar, sweetened milk drinks depend on their tariff number.
+export type SugarTaxCaveat = "juice" | "schorle" | "milk" | null;
 
 export function sugarTaxCaveat(drink: Pick<Drink, "categoryId">): SugarTaxCaveat {
   if (drink.categoryId === "juice") return "juice";
+  if (drink.categoryId === "schorle") return "schorle";
   if (drink.categoryId === "milk-drink") return "milk";
   return null;
 }
 
 export const sugarTaxCaveatText: Record<Exclude<SugarTaxCaveat, null>, string> = {
   juice: "Reiner Saft ist ausgenommen. Fruchtnektar und Fruchtsaftgetränke mit Zuckerzusatz fallen unter die Steuer.",
+  schorle: "Schorlen nur aus Saft und Wasser sind ausgenommen. Mit zugesetztem Zucker fallen sie ab 5 g Zucker pro 100 ml unter die Steuer.",
   milk: "Milch ist ausgenommen. Ob ein gesüßtes Milchmischgetränk unter die Steuer fällt, hängt von seiner Zolltarifnummer ab.",
 };
 
