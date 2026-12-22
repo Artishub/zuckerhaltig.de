@@ -24,7 +24,7 @@ const server = spawn(process.execPath, [serverPath], {
   stdio: ["ignore", "pipe", "pipe"],
 });
 
-// Plain http.request so the Host header reaches the middleware unchanged (apex vs. www).
+// Plain http.request so the Host header reaches proxy.ts unchanged (apex vs. www).
 function request(host, path) {
   return new Promise((resolve, reject) => {
     const req = http.request({ host: "127.0.0.1", port, path, method: "GET", headers: { host, "user-agent": "zuckerhaltig-export-check" } }, (res) => {
