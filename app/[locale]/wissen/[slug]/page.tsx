@@ -404,6 +404,7 @@ function relatedLinks(slug: string) {
       { href: "/de/zuckerrechner", label: "Zucker pro Flasche berechnen", description: "Zuckerwert und Füllmenge direkt umrechnen." },
       { href: "/de/wissen/getraenkeetiketten-naehrwerttabelle-verstehen", label: "Getränkeetiketten lesen", description: "Wie du Zuckerangaben auf Etiketten sicher einordnest." },
       { href: "/de/wissen/sugar-light-weniger-zucker-natuerlicher-geschmack", label: "Weniger Zucker im Alltag", description: "Zuckerarme Alternativen ohne reinen Süßstoff-Fokus." },
+      { href: "/de/wissen/bekannte-softdrinks-im-zuckervergleich", label: "Softdrinks im Zuckervergleich", description: "Cola, Pepsi, Fanta, Sprite und Spezi nebeneinander." },
     ],
     "energy-drinks-zucker-vergleichen": [
       { href: "/de/zuckersteuer", label: "Zuckersteuer auf Energy Drinks", description: "Welcher Steuersatz ab Januar 2028 auf welche Dose käme." },
@@ -413,6 +414,7 @@ function relatedLinks(slug: string) {
     "cola-zero-light-und-klassisch": [
       { href: "/de/wissen/cola-zucker-pro-100ml", label: "Cola vergleichen", description: "Classic, Zero und weitere Cola-Produkte nach Zucker vergleichen." },
       { href: "/de/getraenke/coca-cola-classic-500", label: "Coca-Cola Classic", description: "Zuckerwerte der 500-ml-Flasche im Detail." },
+      { href: "/de/rankings/zuckerfreie-getraenke", label: "Zuckerfreie Getränke", description: "Alle Getränke mit höchstens 0,5 g Zucker pro 100 ml." },
     ],
     "cola-zucker-pro-100ml": [
       { href: "/de/zuckersteuer", label: "Zuckersteuer auf Cola", description: "Wie viel Steuer auf eine Flasche Cola käme, mit Rechner." },
@@ -422,6 +424,7 @@ function relatedLinks(slug: string) {
       { href: "/de/getraenke/afri-cola-classic-330", label: "afri cola classic", description: "afri cola nach Zucker pro 100 ml und pro Dose einordnen." },
       { href: "/de/wissen/cola-zero-light-und-klassisch", label: "Cola, Zero und Light", description: "Classic-Cola mit Zero- und Light-Varianten vergleichen." },
       { href: "/de/vergleiche/spezi-vs-mezzo-mix-zucker", label: "Spezi vs. Mezzo Mix", description: "Die beiden bekanntesten Cola-Mixe nach Zucker und Kalorien vergleichen." },
+      { href: "/de/wissen/bekannte-softdrinks-im-zuckervergleich", label: "Softdrinks im Zuckervergleich", description: "Cola, Pepsi, Fanta, Sprite und Spezi nebeneinander." },
     ],
     "saft-ist-nicht-automatisch-zuckerarm": [
       { href: "/de/zuckersteuer", label: "Zuckersteuer und Saft", description: "Reiner Saft ist ausgenommen, Nektar nicht." },
@@ -443,6 +446,7 @@ function relatedLinks(slug: string) {
     "zuckerfreie-getraenke-in-der-datenbank": [
       { href: "/de/getraenke", label: "Zuckerarme Getränke finden", description: "Filtere nach niedrigen Zuckerwerten und Zero-Produkten." },
       { href: "/de/wissen/cola-zero-light-und-klassisch", label: "Cola Zero und Light", description: "Was sich bei Zuckerwerten und Varianten unterscheidet." },
+      { href: "/de/rankings/zuckerfreie-getraenke", label: "Zuckerfreie Getränke", description: "Alle Getränke mit höchstens 0,5 g Zucker pro 100 ml." },
     ],
     "suessstoffe-aspartam-zuckerfreie-getraenke": [
       { href: "/de/zuckersteuer", label: "Zuckersteuer und Zero-Getränke", description: "Warum Getränke mit Süßungsmitteln nicht besteuert werden sollen." },

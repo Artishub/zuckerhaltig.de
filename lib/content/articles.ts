@@ -217,7 +217,6 @@ export const articles: Article[] = [
     minutes: 6,
     updatedAt: "2026-07-31",
     body: [
-      "Wer „Zuckergehalt Cola vs. Pepsi“ oder „Zuckervergleich Softdrinks“ sucht, will selten eine Grundsatzrede über Ernährung. Meist geht es um konkrete Zahlen: Wie viel Zucker steckt pro 100 ml drin, und was bedeutet das für die ganze Flasche?",
       "Coca-Cola Classic ist in der Datenbank mit 10,6 g Zucker pro 100 ml hinterlegt. Bei 500 ml sind das rechnerisch 53 g Zucker. Coca-Cola Vanilla liegt mit 11,1 g pro 100 ml etwas höher; eine 500-ml-Flasche kommt auf 55,5 g.",
       "Pepsi ist mit 7 g Zucker pro 100 ml erfasst, eine 500-ml-Flasche kommt auf 35 g. Rezepturen unterscheiden sich je nach Markt, Sorte und Quelle; der konkrete Datensatz zählt.",
       "Fanta Orange liegt in den hinterlegten deutschen Angaben bei 7,6 g pro 100 ml. Bei 500 ml ergeben sich 38 g Zucker. Fanta Exotic, Fanta Grape oder Fanta Pineapple können anders ausfallen, vor allem wenn Daten aus internationalen Produkten oder Händlerinformationen stammen.",

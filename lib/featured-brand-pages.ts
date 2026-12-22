@@ -59,8 +59,8 @@ export const featuredBrandPages: FeaturedBrandPage[] = [
   {
     id: "paulaner",
     intro: "Wie viel Zucker hat Paulaner Spezi? Spezi, Spezi Zero, Cola und Limonaden lassen sich nach Getränketyp, Zuckerwert und Packungsgröße vergleichen.",
-    knowledgeHref: "/de/wissen/cola-zucker-pro-100ml",
-    knowledgeLabel: "Cola und Cola-Mix einordnen",
+    knowledgeHref: "/de/wissen/bekannte-softdrinks-im-zuckervergleich",
+    knowledgeLabel: "Softdrinks im Zuckervergleich",
     metaDescription: "Paulaner führt mehrere Getränketypen. Spezi, Cola, Orange und Zitrone stehen deshalb als unterschiedliche Produkte in der Übersicht, auch wenn sie im selben Regal landen.",
     comparison: {
       title: "Spezi, Cola und Limonade von Paulaner",
@@ -81,8 +81,8 @@ export const featuredBrandPages: FeaturedBrandPage[] = [
   {
     id: "spezi",
     intro: "Wie viel Zucker hat Spezi? Spezi Original und Spezi Light stehen mit Zucker je 100 ml, Packungsgröße und Gesamtzucker nebeneinander.",
-    knowledgeHref: "/de/wissen/cola-zucker-pro-100ml",
-    knowledgeLabel: "Cola-Mix einordnen",
+    knowledgeHref: "/de/wissen/bekannte-softdrinks-im-zuckervergleich",
+    knowledgeLabel: "Softdrinks im Zuckervergleich",
     metaDescription: "Spezi Original und Spezi Light gehören zusammen, sind aber nicht dasselbe Getränk. Beide Sorten stehen mit ihrer eigenen Nährwertangabe in der Übersicht.",
     comparison: {
       title: "Spezi Original und Light",
@@ -92,8 +92,8 @@ export const featuredBrandPages: FeaturedBrandPage[] = [
   {
     id: "mezzo-mix",
     intro: "Mezzo Mix Original und Zero nach Zucker pro 100 ml und pro Packung vergleichen.",
-    knowledgeHref: "/de/wissen/cola-zucker-pro-100ml",
-    knowledgeLabel: "Cola-Mix einordnen",
+    knowledgeHref: "/de/wissen/bekannte-softdrinks-im-zuckervergleich",
+    knowledgeLabel: "Softdrinks im Zuckervergleich",
   },
   {
     id: "pepsi",
