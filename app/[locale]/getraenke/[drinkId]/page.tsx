@@ -129,6 +129,7 @@ export default async function DrinkDetailPage({ params }: PageProps) {
   const nextLinks = [
     knowledgeLink(drink),
     ...(comparison ? [comparison] : []),
+    ...(drink.sugarPer100Ml <= 0.5 ? [{ href: "/de/rankings/zuckerfreie-getraenke", label: "Alle zuckerfreien Getränke" }] : []),
     ...(categoryHref ? [{ href: categoryHref, label: `${categoryName} vergleichen` }] : []),
     ...(brandLink ? [brandLink] : []),
   ];
@@ -524,22 +525,25 @@ function verificationLabel(status: Drink["verificationStatus"]) {
   return "Importquelle, noch nicht verifiziert";
 }
 
+const softdrinkComparison = { href: "/de/wissen/bekannte-softdrinks-im-zuckervergleich", label: "Softdrinks im Zuckervergleich" };
+
 function knowledgeLink(drink: Drink) {
   if (drink.categoryId === "energy") return { href: "/de/wissen/energy-drinks-zucker-vergleichen", label: "Zucker in Energy Drinks" };
   if (drink.categoryId === "cola" || drink.categoryId === "cola-mix") {
-    return drink.sugarPer100Ml <= 0.5
-      ? { href: "/de/wissen/cola-zero-light-und-klassisch", label: "Cola Zero oder Light" }
-      : { href: "/de/wissen/cola-zucker-pro-100ml", label: "Zucker in Cola" };
+    if (drink.sugarPer100Ml <= 0.5) return { href: "/de/wissen/cola-zero-light-und-klassisch", label: "Cola Zero oder Light" };
+    return drink.categoryId === "cola" ? { href: "/de/wissen/cola-zucker-pro-100ml", label: "Zucker in Cola" } : softdrinkComparison;
   }
   if (drink.categoryId === "juice") return { href: "/de/wissen/saft-ist-nicht-automatisch-zuckerarm", label: "Zucker in Saft" };
   if (drink.categoryId === "iced-tea") return { href: "/de/wissen/eistee-zucker-im-alltag", label: "Zucker in Eistee" };
   if (drink.sugarPer100Ml <= 1) return { href: "/de/wissen/zuckerfreie-getraenke-in-der-datenbank", label: "Zuckerfreie Getränke" };
+  if (["softdrink", "orange-limo", "lemon-lime"].includes(drink.categoryId)) return softdrinkComparison;
   return { href: "/de/wissen/zucker-pro-100ml-verstehen", label: "Zucker pro 100 ml einordnen" };
 }
 
 function comparisonLink(drink: Drink) {
   if (drink.brandId === "fanta" || drink.brandId === "sprite") return { href: "/de/vergleiche/fanta-vs-sprite-zucker", label: "Fanta und Sprite vergleichen" };
   if (drink.categoryId === "cola-mix") return { href: "/de/vergleiche/spezi-vs-mezzo-mix-zucker", label: "Spezi und Mezzo Mix vergleichen" };
+  if (drink.categoryId === "cola" && drink.sugarPer100Ml > 0.5) return softdrinkComparison;
   return null;
 }
 

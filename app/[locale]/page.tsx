@@ -102,6 +102,9 @@ export default function HomePage() {
           <h2 id="popular-title">Die Klassiker im Vergleich</h2>
           <Link href="/de/getraenke">Alle Getränke <ArrowRight size={15} aria-hidden="true" /></Link>
         </div>
+        <p className={styles.sectionLead}>
+          Mehr dazu: <Link href="/de/wissen/bekannte-softdrinks-im-zuckervergleich" className={styles.tableLink}>Softdrinks im Zuckervergleich</Link> und <Link href="/de/rankings/zuckerfreie-getraenke" className={styles.tableLink}>alle zuckerfreien Getränke</Link>.
+        </p>
         <ul className={styles.popularGrid}>
           {popular.map((item) => (
             <li key={item.id}>
