@@ -6,7 +6,7 @@
 
 - [Startseite](https://www.zuckerhaltig.de/de): Suche, Kategorie-Übersicht und tagesaktueller Überblick.
 - [Getränke-Datenbank](https://www.zuckerhaltig.de/de/getraenke): Alle Getränke nach Marke, Kategorie, Gebindegröße und Zuckergehalt filtern.
-- [Zuckersteuer-Rechner 2027](https://www.zuckerhaltig.de/de/zuckersteuer): Geplante Steuersätze ab 5 g und 8 g Zucker pro 100 ml, betroffene Getränke und Rechner.
+- [Zuckersteuer-Rechner 2028](https://www.zuckerhaltig.de/de/zuckersteuer): Beschlossene Steuersätze ab 1. Januar 2028 (25, 30 oder 35 Cent pro Liter ab 5, 7 und 9 g Zucker pro 100 ml), betroffene Getränke und Rechner.
 - [Zuckerrechner](https://www.zuckerhaltig.de/de/zuckerrechner): Zucker pro Flasche/Dose und Zuckerwürfel aus 100-ml-Angaben berechnen.
 - [Kategorien](https://www.zuckerhaltig.de/de/kategorien) & [Marken](https://www.zuckerhaltig.de/de/marken): Übersicht nach Getränkeart und Hersteller.
 - [FAQ](https://www.zuckerhaltig.de/de/faq) & [Über & Methodik](https://www.zuckerhaltig.de/de/ueber): Quellenregeln, Rechenlogik und Einordnung (WHO/DGE 50 g Orientierung).

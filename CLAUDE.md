@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-Zuckerhaltig.de: a German, SEO-driven database of sugar in drinks (Next.js 15 App Router, React 19, TypeScript, Tailwind). Rules for all agents live in `AGENTS.md`. Read `.agents/*.md` only when the task needs them.
+Zuckerhaltig.de: a German, SEO-driven database of sugar in drinks (Next.js 16 App Router, React 19, TypeScript, Tailwind). Rules for all agents live in `AGENTS.md`. Read `.agents/*.md` only when the task needs them.
 
 ## Commands
 
@@ -37,7 +37,7 @@ Short videos live in `video/` (separate Remotion package, excluded from the app 
 - Flavor lines with identical values (`flavorLines`, currently Red Bull Editionen) are listed on the brand page; editions 301 to `/de/marken/red-bull#<id>`.
 - A size or flavor URL keeps its own page if it had impressions in `lib/data/search-console-pages.json` (export 2026-10-02). Removed drink URLs with impressions redirect via `removedDrinkRedirects`.
 - Build internal product links with `drinkPageHref()` so they never point at a redirect.
-- Filter URLs (`/de/getraenke?…`) and all `/de/getraenke/vergleich` URLs get `X-Robots-Tag: noindex, follow` from `middleware.ts` (`lib/noindex-urls.ts`).
+- Filter URLs (`/de/getraenke?…`) and all `/de/getraenke/vergleich` URLs get `X-Robots-Tag: noindex, follow` from `proxy.ts` (`lib/noindex-urls.ts`).
 - `/de/eistee-zucker` and `/de/energy-drinks-zucker` redirect to their Wissen articles, which include the category product list.
 
 **Drink detail page:** `app/[locale]/getraenke/[drinkId]/page.tsx`.
@@ -51,9 +51,9 @@ Short videos live in `video/` (separate Remotion package, excluded from the app 
 - Shared UI lives in `components/ui/` (`ui.module.css`, tables, scales, `Section`) with tokens in `app/globals.css` and `tailwind.config.ts`; `lib/drink-summary.ts` builds the compact drink view model. Design rules, the list of removed noise patterns and the porting checklist for proteinhaltig.de are in `docs/redesign-playbook.md`.
 - The old drafts under `/de/test` are gone; `/de/test/*` 308-redirects to `/de` (`next.config.ts`).
 - No uppercase eyebrows, no headline periods, no repeated template sentences; see the noise list in the playbook.
-- Planned sugar tax (`/de/zuckersteuer`): all rules, status date and sources live in `lib/sugar-tax.ts`; tables in `lib/sugar-tax-data.ts` (server only). When the law changes, update only `lib/sugar-tax.ts`.
+- Sugar tax from 2028 (`/de/zuckersteuer`): all rules, status date and sources live in `lib/sugar-tax.ts`; tables in `lib/sugar-tax-data.ts` (server only). When the law changes, update only `lib/sugar-tax.ts`.
 - Shared sugar context logic (category rank, lower-sugar alternative, EU zuckerfrei/zuckerarm thresholds, WHO 50 g) lives in `lib/sugar-context.ts`.
-- `middleware.ts` 308-redirects the apex domain to `https://www.zuckerhaltig.de` (host from the `Host`/`X-Forwarded-Host` header, drink redirects resolved in the same hop, `lib/host-redirects.ts`) and answers all drink redirects with absolute canonical URLs (sizes, flavors, duplicate ids, removed drinks) from `lib/drink-redirects.ts`, so they never go through a page render. Only the `de` locale exists.
+- `proxy.ts` 308-redirects the apex domain to `https://www.zuckerhaltig.de` (host from the `Host`/`X-Forwarded-Host` header, drink redirects resolved in the same hop, `lib/host-redirects.ts`) and answers all drink redirects with absolute canonical URLs (sizes, flavors, duplicate ids, removed drinks) from `lib/drink-redirects.ts`, so they never go through a page render. Only the `de` locale exists.
 - Google Analytics loads only after consent (`components/cookie-consent.tsx`, footer link „Cookie-Einstellungen“). Keep `app/[locale]/datenschutz/page.tsx` in sync when tracking changes.
 
 **Content:**

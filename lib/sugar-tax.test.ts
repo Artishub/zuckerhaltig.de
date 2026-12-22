@@ -25,8 +25,9 @@ describe("sugar tax", () => {
     expect(sugarTaxPerPackageCents(4, 1000)).toBe(0);
   });
 
-  it("flags juice and milk drinks as open cases", () => {
+  it("flags juice, spritzers and milk drinks as open cases", () => {
     expect(sugarTaxCaveat({ categoryId: "juice" })).toBe("juice");
+    expect(sugarTaxCaveat({ categoryId: "schorle" })).toBe("schorle");
     expect(sugarTaxCaveat({ categoryId: "milk-drink" })).toBe("milk");
     expect(sugarTaxCaveat({ categoryId: "cola" })).toBeNull();
   });
