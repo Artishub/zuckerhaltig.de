@@ -74,6 +74,17 @@ export default async function ArticlePage({ params }: Props) {
         </section>
       )}
       {article.slug === "zucker-pro-100ml-verstehen" && <Per100Benchmarks />}
+      <nav aria-label="Rechner und Vergleiche" className="mt-6 flex flex-wrap gap-2 text-sm">
+        <Link href="/de/zuckersteuer" className="rounded-full border border-hair bg-mist px-3.5 py-1.5 font-medium transition hover:border-ink">
+          Zuckersteuer-Rechner
+        </Link>
+        <Link href="/de/zuckerrechner" className="rounded-full border border-hair bg-mist px-3.5 py-1.5 font-medium transition hover:border-ink">
+          Zucker pro Flasche rechnen
+        </Link>
+        <Link href="/de/getraenke/vergleich" className="rounded-full border border-hair bg-mist px-3.5 py-1.5 font-medium transition hover:border-ink">
+          Getränke vergleichen
+        </Link>
+      </nav>
       {!!article.body.length && (
         <div className="mt-10 space-y-5 border-t border-ash pt-8 text-lg leading-8 text-ink">
           {article.body.map((paragraph) => (
@@ -382,9 +393,17 @@ function metaDescription(slug: string, fallback: string) {
 
 function relatedLinks(slug: string) {
   const links: Record<string, { href: string; label: string; description: string }[]> = {
+    "bekannte-softdrinks-im-zuckervergleich": [
+      { href: "/de/zuckersteuer", label: "Zuckersteuer-Rechner 2028", description: "Welcher Steuersatz auf Cola, Fanta, Sprite und Spezi kommt." },
+      { href: "/de/marken/pepsi", label: "Pepsi-Sorten im Überblick", description: "Pepsi Original, Zero Zucker und Varianten nach Zucker pro 100 ml." },
+      { href: "/de/wissen/sugar-light-weniger-zucker-natuerlicher-geschmack", label: "Sugar Light & weniger Zucker", description: "Wie zuckerreduzierte Rezepturen im Vergleich abschneiden." },
+      { href: "/de/wissen/getraenkeetiketten-naehrwerttabelle-verstehen", label: "Getränkeetiketten lesen", description: "Nährwerttabelle, Portionsgrößen und Zutaten richtig einordnen." },
+    ],
     "zucker-pro-100ml-verstehen": [
       { href: "/de/getraenke", label: "Getränke nach Zucker sortieren", description: "Vergleiche alle Produkte direkt nach Zucker pro 100 ml." },
       { href: "/de/zuckerrechner", label: "Zucker pro Flasche berechnen", description: "Zuckerwert und Füllmenge direkt umrechnen." },
+      { href: "/de/wissen/getraenkeetiketten-naehrwerttabelle-verstehen", label: "Getränkeetiketten lesen", description: "Wie du Zuckerangaben auf Etiketten sicher einordnest." },
+      { href: "/de/wissen/sugar-light-weniger-zucker-natuerlicher-geschmack", label: "Weniger Zucker im Alltag", description: "Zuckerarme Alternativen ohne reinen Süßstoff-Fokus." },
     ],
     "energy-drinks-zucker-vergleichen": [
       { href: "/de/zuckersteuer", label: "Zuckersteuer auf Energy Drinks", description: "Welcher Steuersatz ab Januar 2028 auf welche Dose käme." },
@@ -398,6 +417,7 @@ function relatedLinks(slug: string) {
     "cola-zucker-pro-100ml": [
       { href: "/de/zuckersteuer", label: "Zuckersteuer auf Cola", description: "Wie viel Steuer auf eine Flasche Cola käme, mit Rechner." },
       { href: "/de/marken/coca-cola", label: "Coca-Cola-Produkte", description: "Classic, Zero und weitere Varianten nach Zucker pro 100 ml vergleichen." },
+      { href: "/de/marken/pepsi", label: "Pepsi-Produkte", description: "Pepsi Original, Zero Zucker und Cherry im Zuckervergleich." },
       { href: "/de/getraenke/coca-cola-classic-500", label: "Coca-Cola Classic 500 ml", description: "53 g Zucker pro 500 ml aus dem 100-ml-Wert berechnen." },
       { href: "/de/getraenke/afri-cola-classic-330", label: "afri cola classic", description: "afri cola nach Zucker pro 100 ml und pro Dose einordnen." },
       { href: "/de/wissen/cola-zero-light-und-klassisch", label: "Cola, Zero und Light", description: "Classic-Cola mit Zero- und Light-Varianten vergleichen." },
@@ -409,13 +429,16 @@ function relatedLinks(slug: string) {
       { href: "/de/getraenke/granini-trinkgenuss-orange-1000", label: "granini Trinkgenuss Orange", description: "Ein Beispiel für Zuckerwerte in Saftprodukten." },
     ],
     "eistee-zucker-im-alltag": [
-      { href: "/de/zuckersteuer", label: "Zuckersteuer auf Eistee", description: "Welche Eistees über 5 oder 8 g Zucker pro 100 ml liegen." },
+      { href: "/de/zuckersteuer", label: "Zuckersteuer auf Eistee", description: "Welche Eistees über 5, 7 oder 9 g Zucker pro 100 ml liegen." },
       { href: "/de/marken/fuze-tea", label: "Fuze Tea vergleichen", description: "Sorten und Packungsgrößen der Marke nach Zucker ansehen." },
       { href: "/de/wissen/packungsgroesse-entscheidet", label: "Packungsgröße prüfen", description: "Warum große Flaschen trotz moderater 100-ml-Werte relevant sind." },
+      { href: "/de/wissen/kombucha-probiotische-getraenke-zucker", label: "Kombucha & Zucker", description: "Wie viel Zucker in fermentierten Getränken und Kombucha steckt." },
+      { href: "/de/wissen/mocktails-alkoholfreie-cocktails-wenig-zucker", label: "Mocktails mit wenig Zucker", description: "Alkoholfreie Alternativen mit niedrigem Zuckergehalt." },
     ],
     "packungsgroesse-entscheidet": [
       { href: "/de/zuckerrechner", label: "Zucker pro Flasche berechnen", description: "Zucker pro 100 ml und Packungsgröße selbst eingeben." },
       { href: "/de/getraenke", label: "Getränke vergleichen", description: "Gesamtzucker und Packungsgrößen vorhandener Produkte ansehen." },
+      { href: "/de/wissen/nachhaltige-zuckerarme-getraenke-verpackung", label: "Verpackung & zuckerarme Getränke", description: "Gebinde, Mehrweg und Zuckerwerte zusammen denken." },
     ],
     "zuckerfreie-getraenke-in-der-datenbank": [
       { href: "/de/getraenke", label: "Zuckerarme Getränke finden", description: "Filtere nach niedrigen Zuckerwerten und Zero-Produkten." },

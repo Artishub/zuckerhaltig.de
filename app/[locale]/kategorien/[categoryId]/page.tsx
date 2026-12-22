@@ -29,8 +29,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!category || !page) return {};
 
   return pageMetadata(
-    `${category.name}: ${page.editorial.title}`,
-    `${page.intro} ${page.editorial.title} Mit Packungsgrößen, Zuckerwürfeln und Quellen.`,
+    `${category.name}: Zucker im Vergleich`,
+    `${page.intro} Mit Packungsgrößen, Zuckerwürfeln und Quellen.`,
     `/de/kategorien/${categoryId}`,
   );
 }

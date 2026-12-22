@@ -25,9 +25,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/de/rankings/zuckerfreie-getraenke",
     "/de/rankings/zuckerarme-softdrinks",
     "/de/rankings/kalorien-getraenke",
-    "/de/datenschutz",
-    "/de/impressum",
-    "/de/nutzungsbedingungen",
   ];
 
   return [

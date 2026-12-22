@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { Copy, RotateCcw } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
 import { calculatePackageSugar, calculateSugarCubes } from "@/lib/data/drinks";
 
 export function SugarCalculator() {
@@ -67,6 +68,7 @@ export function SugarCalculator() {
       }
       setCopied(true);
       setCopyError("");
+      trackEvent("sugar_calculator_share", { method: "clipboard" });
     } catch {
       setCopied(false);
       setCopyError("Der Link konnte nicht kopiert werden.");

@@ -14,7 +14,7 @@ const faq = [
 ];
 
 export const metadata = pageMetadata(
-  "Zuckerrechner: Zucker pro Flasche berechnen",
+  "Zuckerrechner: Zucker pro Flasche",
   "Berechne Zucker pro Flasche oder Dose aus Zucker pro 100 ml und der Füllmenge. Mit Gesamtzucker, Zuckerwürfeln und teilbarem Ergebnis.",
   "/de/zuckerrechner",
 );

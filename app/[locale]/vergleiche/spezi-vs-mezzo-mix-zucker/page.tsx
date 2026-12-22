@@ -7,10 +7,11 @@ import { drinks, type Drink } from "@/lib/data/drinks";
 import { drinkPageHref } from "@/lib/page-routing";
 import { drinksByBrand, formatNumber } from "@/lib/seo-drinks";
 import { pageMetadata } from "@/lib/site";
+import { drinkListJsonLd } from "@/lib/structured-data";
 
 export const metadata = pageMetadata(
-  "Spezi vs. Mezzo Mix: Zucker pro 100 ml und pro Flasche",
-  "Paulaner Spezi, Spezi Original und Mezzo Mix nach Zucker vergleichen: Werte pro 100 ml, pro 500-ml-Flasche, Zuckerwürfel und Kalorien. Mit Zero-Varianten und Quellen.",
+  "Spezi vs. Mezzo Mix: Zucker-Vergleich",
+  "Paulaner Spezi, Spezi Original und Mezzo Mix im Zucker-Vergleich: Werte pro 100 ml, pro 500-ml-Flasche, Zuckerwürfel und Kalorien mit Zero-Varianten.",
   "/de/vergleiche/spezi-vs-mezzo-mix-zucker",
 );
 
@@ -28,6 +29,11 @@ export default function SpeziMezzoPage() {
   const zero = find(zeroIds);
   const [paulaner, original, mezzo] = main;
   if (!paulaner || !original || !mezzo) return null;
+  const jsonLd = drinkListJsonLd({
+    name: "Spezi vs. Mezzo Mix: Zucker im Vergleich",
+    path: "/de/vergleiche/spezi-vs-mezzo-mix-zucker",
+    drinks: [...main, ...zero],
+  });
 
   const spezi = [...drinksByBrand("paulaner", ["cola-mix"]), ...drinksByBrand("spezi", ["cola-mix"])];
   const mezzoMix = drinksByBrand("mezzo-mix", ["cola-mix"]);
@@ -37,6 +43,7 @@ export default function SpeziMezzoPage() {
 
   return (
     <main className="pb-24">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <PageHero
         title="Spezi oder Mezzo Mix: Wo steckt mehr Zucker drin?"
         text={`${sweetest.name} hat mit ${formatNumber(sweetest.sugarPer100Ml)} g pro 100 ml am meisten Zucker, ${lightest.name} mit ${formatNumber(lightest.sugarPer100Ml)} g am wenigsten. Bei 500 ml sind das ${formatNumber(difference)} g Unterschied.`}

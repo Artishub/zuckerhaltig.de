@@ -44,8 +44,8 @@ const faq = [
 ];
 
 export const metadata = pageMetadata(
-  "Zuckersteuer 2028: Rechner und betroffene Getränke",
-  `Vom Bundestag beschlossen: ${sugarTaxTiersAscending.map((tier) => tier.centsPerLiter).join(", ").replace(/, (\d+)$/, " oder $1")} Cent pro Liter ab ${lowest.minPer100Ml} g Zucker pro 100 ml, ab ${start}. Rechner und Liste betroffener Getränke.`,
+  "Zuckersteuer 2028: Rechner & Getränke",
+  `Beschlossen: ${sugarTaxTiersAscending.map((tier) => tier.centsPerLiter).join(", ").replace(/, (\d+)$/, " oder $1")} Cent pro Liter ab ${lowest.minPer100Ml} g Zucker pro 100 ml, ab ${start}. Rechner und Liste betroffener Getränke.`,
   "/de/zuckersteuer",
   { image: { src: "/de/zuckersteuer/opengraph-image", alt: "Zuckersteuer: Steuersätze nach Zucker pro 100 ml", width: 1200, height: 630 } },
 );
@@ -68,7 +68,7 @@ export default function SugarTaxPage() {
         </div>
       </div>
 
-      <Section id="regeln" title="Die Regeln laut Bundestagsbeschluss">
+      <Section id="regeln" title="Die beschlossenen Regeln">
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <TierCard label={`unter ${lowest.minPer100Ml} g`} rate={0} note="keine Steuer" />
           {sugarTaxTiersAscending.map((tier, index) => {

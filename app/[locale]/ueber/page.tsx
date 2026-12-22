@@ -5,7 +5,7 @@ import { Section, textLinkClass } from "@/components/ui/section";
 import ui from "@/components/ui/ui.module.css";
 import { contactEmail, correctionMailto, pageMetadata } from "@/lib/site";
 
-export const metadata = pageMetadata("Über Zuckerhaltig.de", "Wie Zuckerhaltig.de Getränkedaten sammelt, Quellen nutzt und Zucker pro Packung berechnet. Erfahre, wie Quellen geprüft und Packungswerte aus Angaben pro 100 ml berechnet werden.", "/de/ueber");
+export const metadata = pageMetadata("Über Zuckerhaltig.de", "Wie Zuckerhaltig.de Getränkedaten sammelt, Quellen prüft und Zucker pro Packung sowie Zuckerwürfel aus den Nährwerten pro 100 ml berechnet.", "/de/ueber");
 
 const sources = [
   { title: "Quellen", text: "Werte stammen von Herstellerseiten, aus Händlerangaben oder vom Etikett. Jede Produktseite verlinkt ihre Quelle." },

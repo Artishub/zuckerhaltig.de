@@ -69,7 +69,7 @@ try {
   );
   assert(productLinks.size >= 5, `drink explorer exposes only ${productLinks.size} crawlable product links`);
 
-  for (const pathname of ["/de/getraenke/coca-cola-classic-330", "/de/marken/gerolsteiner"]) {
+  for (const pathname of ["/de/getraenke/coca-cola-classic-330", "/de/marken/gerolsteiner", "/de/impressum", "/de/datenschutz", "/de/nutzungsbedingungen"]) {
     const html = await getText(pathname);
     const robotsMeta = html.match(/<meta name="robots" content="([^"]+)"/i)?.[1] ?? "";
     assert(/noindex/i.test(robotsMeta), `${pathname} should be noindex`);
@@ -117,9 +117,14 @@ try {
   const permanentRedirects = [
     ["/de/eistee-zucker", "/de/wissen/eistee-zucker-im-alltag"],
     ["/de/energy-drinks-zucker", "/de/wissen/energy-drinks-zucker-vergleichen"],
+    ["/de/kategorien/cola", "/de/wissen/cola-zucker-pro-100ml"],
+    ["/de/kategorien/energy", "/de/wissen/energy-drinks-zucker-vergleichen"],
+    ["/de/kategorien/iced-tea", "/de/wissen/eistee-zucker-im-alltag"],
     ["/de/getraenke/coca-cola-classic-2000", "/de/getraenke/coca-cola-classic-500#groesse-2000-ml"],
     ["/de/getraenke/red-bull-peach-edition-250", "/de/marken/red-bull#red-bull-peach-edition-250"],
     ["/de/getraenke/fanta-apple-330", "/de/marken/fanta"],
+    ["/de/getraenke/fanta-pineapple-330", "/de/marken/fanta"],
+    ["/de/getraenke/mountain-dew-voltage-330", "/de/kategorien/softdrink"],
   ];
 
   for (const [pathname, target] of permanentRedirects) {
@@ -129,7 +134,7 @@ try {
     assert(location.endsWith(target), `${pathname} redirects to ${location} instead of ${target}`);
   }
 
-  for (const pathname of ["/de/getraenke?brand=coca-cola", "/de/getraenke/vergleich", "/de/getraenke/vergleich?drinks=coca-cola-classic-500,pepsi-1500"]) {
+  for (const pathname of ["/de/getraenke?brand=coca-cola", "/de/getraenke/vergleich", "/de/getraenke/vergleich?drinks=coca-cola-classic-500,pepsi-1500", "/opengraph-image", "/de/getraenke/coca-cola-classic-500/opengraph-image"]) {
     const response = await fetch(`${baseUrl}${pathname}`, { headers: requestHeaders });
     assert(/noindex/i.test(response.headers.get("x-robots-tag") ?? ""), `${pathname} is missing the noindex X-Robots-Tag header`);
   }

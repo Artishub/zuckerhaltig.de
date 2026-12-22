@@ -7,6 +7,7 @@ import { drinksByBrand, formatNumber, topBySugarPer100 } from "@/lib/seo-drinks"
 import { drinks, totalSugarGrams } from "@/lib/data/drinks";
 import { comparisonSnippet } from "@/lib/search-snippets";
 import { pageMetadata } from "@/lib/site";
+import { drinkListJsonLd } from "@/lib/structured-data";
 
 const snippet = comparisonSnippet("fanta-vs-sprite-zucker")!;
 export const metadata = { ...pageMetadata(snippet.title, snippet.description, "/de/vergleiche/fanta-vs-sprite-zucker"), title: { absolute: snippet.title } };
@@ -19,8 +20,15 @@ export default function FantaSpritePage() {
 
   if (!fantaOrange || !spriteClassic) return null;
 
+  const jsonLd = drinkListJsonLd({
+    name: "Fanta vs. Sprite: Zucker im Vergleich",
+    path: "/de/vergleiche/fanta-vs-sprite-zucker",
+    drinks: [...fanta, ...sprite],
+  });
+
   return (
     <main className="pb-24">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <PageHero title="Fanta oder Sprite: Wo steckt mehr Zucker drin?" text={`Fanta Orange enthält ${formatNumber(fantaOrange.sugarPer100Ml)} g Zucker pro 100 ml, Sprite ${formatNumber(spriteClassic.sugarPer100Ml)} g. Bei 500 ml sind das ${formatNumber(totalSugarGrams(fantaOrange) ?? 0)} g beziehungsweise ${formatNumber(totalSugarGrams(spriteClassic) ?? 0)} g.`} />
       <Section>
         <HeadToHead drinks={[fantaOrange, spriteClassic]} />

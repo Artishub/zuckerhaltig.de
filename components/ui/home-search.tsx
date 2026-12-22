@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Search } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
 import type { DrinkSummary } from "@/lib/drink-summary";
 import { LevelBadge } from "./level-badge";
 import styles from "./ui.module.css";
@@ -44,7 +45,7 @@ export function HomeSearch({ items }: { items: DrinkSummary[] }) {
           {results.length === 0 && <li className={styles.searchEmpty}>Kein Getränk gefunden.</li>}
           {results.map((item) => (
             <li key={item.id}>
-              <Link href={item.href}>
+              <Link href={item.href} onClick={() => trackEvent("home_search_select", { drink: item.name })}>
                 <span>
                   <strong>{item.name}</strong>
                   <small>{item.brand} · {item.sizeMl ? `${item.sizeMl} ml` : "Größe offen"}</small>

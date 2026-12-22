@@ -1,6 +1,9 @@
 import { pageMetadata } from "@/lib/site";
 
-export const metadata = pageMetadata("Impressum", "Impressum von Zuckerhaltig.de mit Angaben zum Betreiber, Kontaktmöglichkeit und Hinweisen zur Haftung für die veröffentlichten Inhalte.", "/de/impressum");
+export const metadata = {
+  ...pageMetadata("Impressum", "Impressum von Zuckerhaltig.de mit Angaben zum Betreiber, Kontaktmöglichkeit und Hinweisen zur Haftung für die veröffentlichten Inhalte.", "/de/impressum"),
+  robots: { index: false, follow: true },
+};
 
 export default function ImpressumPage() {
   return (

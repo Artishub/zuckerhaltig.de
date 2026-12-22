@@ -1,9 +1,12 @@
 import { CookieSettingsButton } from "@/components/cookie-consent";
 import { contactEmail, pageMetadata } from "@/lib/site";
 
-export const metadata = pageMetadata("Datenschutz", "Datenschutzhinweise von Zuckerhaltig.de zu technischen Server-Logs, eingebundenen Diensten und der Verarbeitung von Zugriffsdaten beim Besuch der Website.", "/de/datenschutz");
+export const metadata = {
+  ...pageMetadata("Datenschutz", "Datenschutzhinweise von Zuckerhaltig.de zu technischen Server-Logs, eingebundenen Diensten und der Verarbeitung von Zugriffsdaten beim Besuch der Website.", "/de/datenschutz"),
+  robots: { index: false, follow: true },
+};
 
-const updatedAt = "5. Oktober 2026";
+const updatedAt = "17. Dezember 2026";
 
 export default function DatenschutzPage() {
   return (
@@ -45,7 +48,7 @@ export default function DatenschutzPage() {
         <section>
           <h2>Google Analytics</h2>
           <p className="mt-3">
-            Nur wenn du zustimmst, nutzen wir Google Analytics 4 der Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Google Analytics setzt Cookies (_ga und _ga_*, Laufzeit bis zu zwei Jahre) und erfasst, welche Seiten du aufrufst, wie lange du bleibst, welche Funktionen du nutzt (zum Beispiel Suche, Vergleich oder Tausch-Rechner), ungefähren Standort, Gerät und Browser. IP-Adressen werden in Google Analytics 4 nicht gespeichert.
+            Nur wenn du zustimmst, nutzen wir Google Analytics 4 der Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Google Analytics setzt Cookies (_ga und _ga_*, Laufzeit bis zu zwei Jahre) und erfasst, welche Seiten du aufrufst, wie lange du bleibst, welche Funktionen du nutzt (zum Beispiel Suche, Vergleich, Zucker-, Zuckersteuer- oder Tausch-Rechner), ungefähren Standort, Gerät und Browser. IP-Adressen werden in Google Analytics 4 nicht gespeichert.
           </p>
           <p>
             Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Daten können an Google LLC in den USA übermittelt werden. Google ist unter dem EU-US Data Privacy Framework zertifiziert. Die Analysedaten werden nach der in Google Analytics eingestellten Aufbewahrungsfrist gelöscht.

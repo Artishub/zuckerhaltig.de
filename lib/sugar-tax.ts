@@ -3,8 +3,8 @@ import type { Drink } from "@/lib/data/drinks";
 // German sugar tax on drinks. Every rule lives here; the page, the calculator and the tables read from it.
 // Update `status`, `statusDate` and `sources` whenever the legislative process moves on.
 export const sugarTax = {
-  statusDate: "2026-11-27",
-  status: "Der Bundestag hat die Zuckersteuer am 27. November 2026 beschlossen. Am 18. Dezember 2026 berät der Bundesrat; verkündet ist das Gesetz noch nicht.",
+  statusDate: "2026-12-18",
+  status: "Der Bundestag hat die Zuckersteuer am 27. November 2026 beschlossen, der Bundesrat hat sie am 18. Dezember 2026 gebilligt.",
   startDate: "2028-01-01",
   // Ordered from the highest threshold down (§ 3 ZGStG in the Bundestag's decision).
   tiers: [
@@ -21,6 +21,7 @@ export const sugarTax = {
   ],
   sources: [
     { label: "Gesetzesbeschluss des Bundestags, Bundesrat-Drucksache 688/26", url: "https://dserver.bundestag.de/brd/2026/0688-26.pdf" },
+    { label: "Bundesregierung: Bundesrat billigt die Zuckergetränkesteuer", url: "https://www.bundesregierung.de/breg-de/aktuelles/zuckergetraenkesteuer-2457018" },
     { label: "Bundesrat kompakt: Sitzung am 18. Dezember 2026", url: "https://www.bundesrat.de/DE/plenum/bundesrat-kompakt/26/1071/1071-node.html" },
     { label: "DIHK: Zuckergetränkesteuer ab 2028 vorgesehen", url: "https://www.dihk.de/de/serviceportal/fuer-gewerbetreibende-unternehmer/recht-regeln-und-sicherheit/getraenke-und-verpackungen-zuckergetraenkesteuer-ab-2028-vorgesehen-194604" },
   ],

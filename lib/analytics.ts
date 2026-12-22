@@ -11,7 +11,10 @@ export type AnalyticsEvent =
   | "swap_link"
   | "header_search_select"
   | "header_search_submit"
-  | "compare_share";
+  | "home_search_select"
+  | "compare_share"
+  | "tax_calculator_select"
+  | "sugar_calculator_share";
 
 export function trackEvent(name: AnalyticsEvent, params: Record<string, string | number> = {}) {
   if (typeof window === "undefined") return;

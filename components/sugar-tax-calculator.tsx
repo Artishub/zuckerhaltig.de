@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { RotateCcw, Search } from "lucide-react";
+import { trackEvent } from "@/lib/analytics";
 import { formatCents, sugarTax, sugarTaxCaveatText, sugarTaxCentsPerLiter, sugarTaxPerPackageCents, sugarTaxRate, type SugarTaxCaveat } from "@/lib/sugar-tax";
 
 export type TaxCalculatorItem = {
@@ -52,6 +53,7 @@ export function SugarTaxCalculator({ items }: { items: TaxCalculatorItem[] }) {
     setQuery("");
     setSugarInput(numberFormat.format(item.per100));
     setSizeInput(item.sizeMl ? String(item.sizeMl) : "");
+    trackEvent("tax_calculator_select", { drink: item.name, rate_cents: sugarTaxCentsPerLiter(item.per100) });
   }
 
   function reset() {

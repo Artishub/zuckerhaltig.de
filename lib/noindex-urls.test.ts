@@ -16,6 +16,12 @@ describe("isNoindexUrl", () => {
     expect(isNoindexUrl("/de/getraenke/vergleich", "?drinks=a,b")).toBe(true);
   });
 
+  it("noindexes dynamic OpenGraph image routes", () => {
+    expect(isNoindexUrl("/opengraph-image", "")).toBe(true);
+    expect(isNoindexUrl("/de/getraenke/coca-cola-classic-500/opengraph-image", "?824813bb")).toBe(true);
+    expect(isNoindexUrl("/de/zuckersteuer/opengraph-image", "")).toBe(true);
+  });
+
   it("leaves product pages alone", () => {
     expect(isNoindexUrl("/de/getraenke/coca-cola-classic-500", "")).toBe(false);
   });
