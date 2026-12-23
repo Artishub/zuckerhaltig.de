@@ -1,3 +1,17 @@
+import { sugarTax } from "@/lib/sugar-tax";
+import {
+  beerTableUrl,
+  energyIntakeUrl,
+  kitchenMeasuresUrl,
+  plantDrinkCheckUrl,
+  sparklingWineSheetUrl,
+  wineRegulationUrl,
+} from "@/lib/content/sourced-values";
+import { whoGuidelineUrl } from "@/lib/sugar-context";
+
+const sugarTaxLawSource = sugarTax.sources[0];
+const consensusSource = { label: "DAG, DDG und DGE: Konsensuspapier zur Zuckerzufuhr in Deutschland (2018)", url: "https://webarchiv.it.ls.tum.de/kem.wzw.tum.de/fileadmin/pdf/Konsensuspapier_Zucker_DAG_DDG_DGE_2018.pdf" };
+
 export type ArticleImage = {
   src: string;
   alt: string;
@@ -32,14 +46,301 @@ export const homepageArticleSlugs = [
   "getraenkeetiketten-naehrwerttabelle-verstehen",
 ] as const;
 
-export const knowledgeFeaturedArticleSlugs = [
-  ...homepageArticleSlugs,
-  "cola-zucker-pro-100ml",
-  "energy-drinks-zucker-vergleichen",
-  "eistee-zucker-im-alltag",
-] as const;
+// Topics on /de/wissen, in the order they appear. Every article belongs to exactly one topic.
+export const articleTopics: { id: string; title: string; slugs: string[] }[] = [
+  {
+    id: "basics",
+    title: "Menge und Etikett",
+    slugs: [
+      "wie-viel-zucker-am-tag",
+      "zucker-pro-100ml-verstehen",
+      "zuckerwuerfel-als-orientierung",
+      "getraenkeetiketten-naehrwerttabelle-verstehen",
+      "packungsgroesse-entscheidet",
+      "nachhaltige-zuckerarme-getraenke-verpackung",
+    ],
+  },
+  {
+    id: "soft-drinks",
+    title: "Cola, Limo und Energy Drinks",
+    slugs: [
+      "cola-zucker-pro-100ml",
+      "cola-kalorien",
+      "bekannte-softdrinks-im-zuckervergleich",
+      "energy-drinks-zucker-vergleichen",
+      "low-sugar-energy-drinks-trend",
+      "functional-drinks-adaptogene-vitamine-zucker",
+    ],
+  },
+  {
+    id: "juice-tea-milk",
+    title: "Saft, Schorle, Eistee und Milch",
+    slugs: [
+      "eistee-zucker-im-alltag",
+      "apfelschorle-zucker",
+      "saft-ist-nicht-automatisch-zuckerarm",
+      "saft-zucker-reduzieren-schorle-sirup",
+      "hafermilch-zucker",
+      "kindergetraenke-und-zucker",
+      "kombucha-probiotische-getraenke-zucker",
+    ],
+  },
+  {
+    id: "beer-wine",
+    title: "Bier, Wein und Mocktails",
+    slugs: ["bier-zucker", "wein-sekt-zucker", "mocktails-alkoholfreie-cocktails-wenig-zucker"],
+  },
+  {
+    id: "sugar-free",
+    title: "Ohne Zucker und Süßstoffe",
+    slugs: [
+      "cola-zero-light-und-klassisch",
+      "suessstoffe-aspartam-zuckerfreie-getraenke",
+      "zuckerfreie-getraenke-in-der-datenbank",
+      "sugar-light-weniger-zucker-natuerlicher-geschmack",
+    ],
+  },
+];
 
 export const articles: Article[] = [
+  {
+    slug: "wie-viel-zucker-am-tag",
+    title: "Wie viel Zucker am Tag? Obergrenze und Tagesrechner",
+    description: "Höchstens 50 g freier Zucker am Tag für Erwachsene, für Kinder weniger. Mit Tabelle nach Alter und einem Rechner für deine Getränke.",
+    minutes: 4,
+    publishedAt: "2026-12-23",
+    updatedAt: "2026-12-23",
+    body: [],
+    sections: [
+      {
+        heading: "Welcher Zucker zählt mit?",
+        paragraphs: [
+          "Die 50 g gelten für freien Zucker. Dazu gehört aller Zucker, den Hersteller oder du selbst zugeben, und der Zucker aus Honig, Sirup, Fruchtsaft und Saftkonzentrat. Zucker in ganzem Obst, in Gemüse und in Milch zählt nicht dazu.",
+          "Deshalb steht Orangensaft im Rechner oben, eine Orange aber nicht. Beim Pressen wird aus dem Zucker im Obst freier Zucker.",
+        ],
+      },
+      {
+        heading: "Wie viel Zucker nehmen Menschen in Deutschland zu sich?",
+        paragraphs: [
+          "Mehr als empfohlen. Laut Konsensuspapier der Fachgesellschaften machen freie Zucker bei Frauen 13,9 Prozent der Energie aus und bei Männern 13,0 Prozent. Bei Kindern und Jugendlichen sind es je nach Alter 15 bis 17,5 Prozent.",
+          "36 Prozent davon stammen aus Süßwaren, 26 Prozent aus Säften und Nektaren und 12 Prozent aus Limonaden. Getränke liefern also mehr als ein Drittel des freien Zuckers.",
+        ],
+      },
+      {
+        heading: "Woher kommen die 25 g, die man oft liest?",
+        paragraphs: [
+          "Die Weltgesundheitsorganisation empfiehlt höchstens 10 Prozent der Energie aus freiem Zucker. Zusätzlich schlägt sie vor, unter 5 Prozent zu bleiben. Bei 2.000 kcal sind das 25 g. Dieses strengere Ziel lässt sich im Rechner auswählen.",
+        ],
+      },
+    ],
+    faq: [
+      { question: "Sind 30 g Zucker am Tag viel?", answer: "Für Erwachsene mit 2.000 kcal am Tag sind 30 g gut die Hälfte der Obergrenze von 50 g. Für ein Kind unter 4 Jahren wäre die Obergrenze damit erreicht." },
+      { question: "Wie viele Zuckerwürfel sind 50 g Zucker?", answer: "Rund 17 Würfel mit je 3 g. In gestrichenen Teelöffeln sind es etwa 12." },
+    ],
+    sources: [
+      { label: "WHO: Guideline on sugars intake for adults and children (2015)", url: whoGuidelineUrl },
+      consensusSource,
+      { label: "DGE: Referenzwerte für die Energiezufuhr", url: energyIntakeUrl },
+    ],
+  },
+  {
+    slug: "cola-kalorien",
+    title: "Wie viele Kalorien hat Cola?",
+    description: "Kalorien von Coca-Cola, Pepsi, Spezi und Cola Zero pro 100 ml, Dose, Flasche und Liter im Vergleich.",
+    minutes: 3,
+    publishedAt: "2026-12-23",
+    updatedAt: "2026-12-23",
+    body: [],
+    sections: [
+      {
+        heading: "Woher kommen die Kalorien in der Cola?",
+        paragraphs: [
+          "Komplett aus dem Zucker. Ein Gramm Zucker liefert 4 kcal, und 10,6 g Zucker pro 100 ml ergeben gut 42 kcal. Fett und Eiweiß enthält Cola nicht.",
+          "Darum sinken die Kalorien im gleichen Maß wie der Zucker. Pepsi hat in Deutschland nur noch 7 g Zucker und damit 28 kcal pro 100 ml. Cola Zero und Cola Light kommen ohne Zucker auf 0,2 kcal.",
+        ],
+      },
+      {
+        heading: "Hat Cola mehr Kalorien als Saft oder Bier?",
+        paragraphs: [
+          "Nein, alle drei liegen dicht beieinander. Orangensaft hat rund 43 kcal pro 100 ml, Pils nach der Tabelle des Deutschen Brauer-Bunds 42 kcal, Cola ebenfalls 42 kcal. Beim Bier stammen die Kalorien vor allem aus dem Alkohol, bei Cola und Saft aus dem Zucker.",
+        ],
+      },
+      {
+        heading: "Wie viel ist eine Flasche Cola am Tagesbedarf?",
+        paragraphs: [
+          "Eine 500-ml-Flasche Coca-Cola hat 210 kcal. Bei einem Bedarf von 2.000 kcal ist das gut ein Zehntel. Mit 53 g Zucker ist die empfohlene Obergrenze von 50 g am Tag dann aber schon überschritten.",
+        ],
+      },
+    ],
+    sources: [
+      { label: "Coca-Cola Deutschland: Coca-Cola Original Taste", url: "https://www.coca-cola.com/de/de/brands/brand-coca-cola" },
+      { label: "Deutscher Brauer-Bund: Nährwerte von Bier und anderen Getränken", url: beerTableUrl },
+      { label: "DGE: Referenzwerte für die Energiezufuhr", url: energyIntakeUrl },
+    ],
+  },
+  {
+    slug: "bier-zucker",
+    title: "Wie viel Zucker hat Bier?",
+    description: "Zuckergehalt von Pils, Weißbier, Radler, Malzbier und alkoholfreiem Bier pro 100 ml und pro halbem Liter.",
+    minutes: 4,
+    publishedAt: "2026-12-23",
+    updatedAt: "2026-12-23",
+    body: [],
+    sections: [
+      {
+        heading: "Warum hat Bier so wenig Zucker?",
+        paragraphs: [
+          "Beim Brauen entsteht aus der Stärke im Malz zuerst Malzzucker. Die Hefe macht daraus Alkohol und Kohlensäure. Im fertigen Pils bleiben rund 0,2 g Zucker pro 100 ml übrig.",
+          "Die Kalorien verschwinden dadurch nicht. Pils hat 42 kcal pro 100 ml, genauso viel wie Coca-Cola. Sie kommen vor allem aus dem Alkohol.",
+        ],
+      },
+      {
+        heading: "Hat alkoholfreies Bier mehr Zucker?",
+        paragraphs: [
+          "Oft ja, denn es kommt auf das Verfahren an. Wird die Gärung früh gestoppt, bleibt ein Teil des Malzzuckers im Bier. Wird das Bier normal vergoren und der Alkohol danach entzogen, enthält es kaum Zucker.",
+          "Auf der Vorderseite steht das meist nicht. Verlass dich auf die Zeile „davon Zucker“ in der Nährwerttabelle: In unserer Liste reicht alkoholfreies Bier von unter 0,5 g bis 4,4 g pro 100 ml.",
+        ],
+      },
+      {
+        heading: "Radler: Der Zucker kommt aus der Limonade",
+        paragraphs: [
+          "Ein klassisches Radler besteht zur Hälfte aus Zitronenlimonade. Ein halber Liter Krombacher Radler enthält 24 g Zucker, das sind 8 Würfel. Dieselbe Marke verkauft auch ein zuckerfreies Radler mit 0 g.",
+          "Unter die Zuckersteuer ab 2028 fallen alkoholfreies Bier und andere alkoholfreie Alternativen bis 1,2 Prozent Alkohol nicht.",
+        ],
+      },
+    ],
+    faq: [
+      { question: "Was hat mehr Zucker, Bier oder Wein?", answer: "Pils hat rund 0,2 g Zucker pro 100 ml. Trockener Wein darf bis zu 0,9 g enthalten, lieblicher bis zu 4,5 g. Ein Radler liegt mit etwa 3,5 bis 5 g über trockenem und halbtrockenem Wein." },
+      { question: "Wie viel Zucker hat Malzbier?", answer: "Malztrunk hat im Schnitt 6,4 g Zucker pro 100 ml, Vitamalz 7,9 g. In einem halben Liter sind das 32 bis 39,5 g." },
+    ],
+    sources: [
+      { label: "Deutscher Brauer-Bund: Nährwerte von Bier und anderen Getränken", url: beerTableUrl },
+      { label: "Verbraucherzentrale Bayern: Enthalten alkoholfreie Biere immer Zucker?", url: "https://www.verbraucherzentrale.bayern/faq/enthalten-alkoholfreie-biere-immer-zucker-55495" },
+      { label: "AOK: Alkoholfreies Bier, Wein und Mocktails", url: "https://www.aok.de/pk/magazin/ernaehrung/lebensmittel/alkoholfreies-bier-wein-und-mocktails-so-gesund-sind-sie-wirklich/" },
+      sugarTaxLawSource,
+    ],
+  },
+  {
+    slug: "wein-sekt-zucker",
+    title: "Wie viel Zucker hat Wein? Und wie viel Sekt?",
+    description: "Restzucker in trockenem, halbtrockenem, lieblichem und süßem Wein sowie in Sekt von brut nature bis mild, pro Liter und pro Glas.",
+    minutes: 3,
+    publishedAt: "2026-12-23",
+    updatedAt: "2026-12-23",
+    body: [],
+    sections: [
+      {
+        heading: "Trocken ist beim Sekt nicht trocken",
+        paragraphs: [
+          "Dasselbe Wort steht für ganz verschiedene Mengen. Trockener Wein hat höchstens 9 g Zucker pro Liter, trockener Sekt 17 bis 32 g. Er darf damit süßer sein als ein halbtrockener Wein.",
+          "Wer wenig Zucker möchte, greift beim Sekt zu brut, extra brut oder brut nature. In einem Glas brut mit 0,1 Litern stecken höchstens 1,2 g, in einem Glas trocken bis zu 3,2 g.",
+        ],
+      },
+      {
+        heading: "Wo steht der Zucker auf der Flasche?",
+        paragraphs: [
+          "Weine, die nach dem 8. Dezember 2023 hergestellt wurden, brauchen eine Zutatenliste und Nährwerte. Von den Nährwerten muss auf dem Etikett selbst nur der Brennwert stehen. Den Zuckergehalt findest du oft erst über den QR-Code neben „Zutaten und Nährwerte“.",
+          "Bei älteren Jahrgängen hilft nur die Geschmacksangabe aus der Tabelle oben.",
+        ],
+      },
+      {
+        heading: "Hat Wein weniger Zucker als Cola?",
+        paragraphs: [
+          "Deutlich weniger, solange er nicht süß ist. Ein Glas Cola mit 0,2 Litern enthält 21,2 g Zucker, ein Glas trockener Wein höchstens 1,8 g. Kalorienarm ist Wein trotzdem nicht: Alkohol liefert 7 kcal pro Gramm, trockener Weißwein kommt so auf rund 72 kcal pro 100 ml, Cola auf 42 kcal.",
+        ],
+      },
+    ],
+    sources: [
+      { label: "Verordnung (EU) 2019/33, Anhang III: Angabe des Zuckergehalts", url: wineRegulationUrl },
+      { label: "Regierungspräsidium Darmstadt: Merkblatt Sekt (Stand 1. Dezember 2022)", url: sparklingWineSheetUrl },
+      { label: "LGL Bayern: Zutaten und Nährwerte auf Wein", url: "https://www.lgl.bayern.de/lebensmittel/warengruppen/wc_33_weine/doc/wein_infoblatt_zutaten_naehrwerte.pdf" },
+      { label: "Deutscher Brauer-Bund: Nährwerte von Bier und anderen Getränken", url: beerTableUrl },
+    ],
+  },
+  {
+    slug: "hafermilch-zucker",
+    title: "Wie viel Zucker hat Hafermilch?",
+    description: "Zucker in Haferdrinks von Oatly, Alpro, dm, Alnatura und Kölln pro 100 ml, dazu Kuhmilch, Mandel, Soja und Reis im Vergleich.",
+    minutes: 4,
+    publishedAt: "2026-12-23",
+    updatedAt: "2026-12-23",
+    body: [],
+    sections: [
+      {
+        heading: "Woher kommt der Zucker, wenn keiner zugesetzt ist?",
+        paragraphs: [
+          "Aus dem Hafer selbst. Hafer besteht zum großen Teil aus Stärke. Bei der Herstellung spalten Enzyme diese Stärke in kleinere Zucker wie Glukose und Maltose. Der Drink wird dadurch süß, obwohl in der Zutatenliste kein Zucker steht.",
+          "„Ohne Zuckerzusatz“ sagt deshalb wenig aus. Das bayerische Landesamt für Lebensmittelsicherheit nennt für klassische Haferdrinks etwa 3 bis 5,5 g Zucker pro 100 ml.",
+        ],
+      },
+      {
+        heading: "Stimmen die Angaben „0 % Zucker“?",
+        paragraphs: [
+          "In der Untersuchung des Landesamts ja. Neun Hafergetränke mit dieser Werbung lagen alle unter 0,5 g pro 100 ml und durften sich zuckerfrei nennen. Bei 52 von 55 Proben passte der gemessene Zucker insgesamt zur Angabe auf der Packung.",
+        ],
+      },
+      {
+        heading: "Hafer, Mandel, Soja, Reis oder Kuhmilch?",
+        paragraphs: [
+          "Ungesüßte Mandel- und Sojadrinks haben am wenigsten Zucker, im Marktcheck der Verbraucherzentralen meist 0 bis 0,8 g pro 100 ml. Reisdrinks liegen mit 3,5 bis 7,7 g am höchsten.",
+          "Kuhmilch enthält rund 5 g Milchzucker pro 100 ml, also etwa so viel wie viele Haferdrinks. Milchzucker in Milch zählt nicht zum freien Zucker, den die WHO begrenzen will.",
+          "Kakao und Milchmischgetränke sind eine andere Liga: Müllermilch Schoko hat 10,2 g Zucker pro 100 ml, die Flasche mit 400 ml fast 41 g.",
+        ],
+      },
+      {
+        heading: "Gilt die Zuckersteuer für Hafermilch?",
+        paragraphs: [
+          "Nein. Milch sowie Hafer- und Reisdrinks sind von der Steuer ab 2028 ausgenommen.",
+        ],
+      },
+    ],
+    sources: [
+      { label: "Verbraucherzentrale: Marktcheck Pflanzendrinks (Stand 2. Dezember 2024, PDF)", url: plantDrinkCheckUrl },
+      { label: "LGL Bayern: Pflanzendrinks als Milchalternative haben unterschiedliche Zuckergehalte", url: "https://www.lgl.bayern.de/lebensmittel/warengruppen/wc_01_milch/ue_2024_pflanzendrinks.htm" },
+      { label: "Max Rubner-Institut: Bericht zu Pflanzendrinks (PDF)", url: "https://www.mri.bund.de/fileadmin/MRI/Institute/OG/MRI-Pflanzendrinks.pdf" },
+      { label: "Verbraucherzentrale: Laktosefreie Lebensmittel (12 g Laktose in 250 ml Milch)", url: "https://www.verbraucherzentrale.de/laktosefreie-lebensmittel" },
+      { label: "WHO: Guideline on sugars intake for adults and children (2015)", url: whoGuidelineUrl },
+      sugarTaxLawSource,
+    ],
+  },
+  {
+    slug: "apfelschorle-zucker",
+    title: "Wie viel Zucker hat Apfelschorle?",
+    description: "Zucker in Apfelschorle von Gerolsteiner, Lift, Adelholzener und ViO pro 100 ml und pro Flasche, dazu eine Tabelle zum Selbermischen.",
+    minutes: 3,
+    publishedAt: "2026-12-23",
+    updatedAt: "2026-12-23",
+    body: [],
+    sections: [
+      {
+        heading: "Hat Apfelschorle viel Zucker?",
+        paragraphs: [
+          "Im Vergleich zu Cola etwa die Hälfte, im Vergleich zu Wasser viel. In 500 ml Lift Apfelschorle stecken 29 g Zucker, das ist mehr als die Hälfte der empfohlenen Tagesobergrenze von 50 g.",
+          "Der Zucker stammt bei Schorle aus dem Apfelsaft. Er zählt trotzdem voll mit, denn Zucker aus Fruchtsaft gilt als freier Zucker.",
+        ],
+      },
+      {
+        heading: "Warum unterscheiden sich die Marken?",
+        paragraphs: [
+          "Weil unterschiedlich viel Saft drin ist. ViO besteht laut Hersteller zu 65 Prozent aus Apfelsaft und hat 7,5 g Zucker pro 100 ml, Lift zu 55 Prozent und hat 5,8 g. Gerolsteiner nimmt 50 Prozent Saft und kommt auf 5,2 g, die Leichte Schorle derselben Marke mit 30 Prozent auf 3,1 g.",
+          "Je mehr Wasser, desto weniger Zucker. Zugesetzter Zucker steht bei Lift und ViO nicht in der Zutatenliste.",
+        ],
+      },
+      {
+        heading: "Kommt die Zuckersteuer auf Apfelschorle?",
+        paragraphs: [
+          "Auf Schorle nur aus Saft und Wasser nicht, sie ist ab 2028 ausgenommen. Wird Zucker zugesetzt, gelten dieselben Stufen wie für Limonade.",
+        ],
+      },
+    ],
+    sources: [
+      { label: "Coca-Cola Deutschland: Zutaten Lift Apfelschorle", url: "https://www.coca-cola.com/de/de/brands/lift-apfelschorle" },
+      { label: "Coca-Cola Deutschland: Zutaten ViO Schorle", url: "https://www.coca-cola.com/de/de/brands/vio-schorle" },
+      { label: "Gerolsteiner: Schorlen und Fruchtgehalt", url: "https://www.gerolsteiner.de/produkte/schorlen" },
+      consensusSource,
+      sugarTaxLawSource,
+    ],
+  },
   {
     slug: "zucker-pro-100ml-verstehen",
     title: "Zucker pro 100 ml: Was ist viel?",
@@ -67,17 +368,30 @@ export const articles: Article[] = [
   },
   {
     slug: "zuckerwuerfel-als-orientierung",
-    title: "Zuckerwürfel in Getränken: Cola, Fanta, Sprite und Red Bull",
-    description: "Wie viele Zuckerwürfel stecken in Cola, Fanta, Sprite und Red Bull? Gesamtzucker pro Dose oder Flasche durch 3 g rechnen und vergleichen.",
-    minutes: 2,
-    updatedAt: "2026-07-31",
-    quickAnswer: "Zuckerhaltig.de rechnet mit 3 g Zucker pro Würfel. Teile den Gesamtzucker einer Flasche oder Dose durch 3, um die ungefähre Zahl der Zuckerwürfel zu erhalten.",
-    body: [
-      "35 g Zucker bleiben auf dem Etikett ziemlich abstrakt. Ungefähr 12 Zuckerwürfel versteht man schneller, auch wenn es nur eine Rechenhilfe ist.",
-      "Zuckerhaltig.de nutzt 3 g Zucker pro Würfel. Würfel können je nach Hersteller etwas anders ausfallen, aber 3 g ist ein brauchbarer Richtwert für schnelle Vergleiche.",
-      "Die Rechnung ist simpel: Gesamtzucker in Gramm geteilt durch 3. Eine 500-ml-Flasche mit 50 g Zucker liegt bei etwa 16,7 Zuckerwürfeln. Eine 250-ml-Dose mit 27,5 g Zucker kommt auf ungefähr 9,2 Würfel.",
-      "Gerade große Packungen werden dadurch greifbarer. Ein 100-ml-Wert kann harmlos wirken, während die ganze Flasche deutlich mehr liefert.",
-      "Zuckerwürfel sind kein medizinischer Grenzwert. Sie helfen nur dabei, Grammzahlen schneller zu sortieren.",
+    title: "Zucker umrechnen: Gramm in Würfel, Teelöffel und ml",
+    description: "Gramm Zucker in Zuckerwürfel, Teelöffel, Esslöffel und Milliliter umrechnen. Mit Rechner, Tabelle und Beispielen für Cola, Fanta, Sprite und Red Bull.",
+    minutes: 3,
+    updatedAt: "2026-12-23",
+    body: [],
+    sections: [
+      {
+        heading: "Wie viele Würfel und Löffel sind das?",
+        paragraphs: [
+          "Ein handelsüblicher Zuckerwürfel wiegt 3 g. Teile die Gramm auf dem Etikett durch 3, dann hast du die Zahl der Würfel. 35 g Zucker, so viel wie in einer 330-ml-Dose Cola, sind fast 12 Würfel.",
+          "Ein gestrichener Teelöffel fasst 5 ml und damit gut 4 g Zucker, ein gestrichener Esslöffel knapp 13 g. Gehäufte Löffel wiegen mehr.",
+        ],
+      },
+      {
+        heading: "Warum sind 100 g Zucker nicht 100 ml?",
+        paragraphs: [
+          "Zwischen den Kristallen ist Luft. Ein Milliliter loser Zucker wiegt nur rund 0,85 g, deshalb füllen 100 g im Messbecher etwa 118 ml. Umgekehrt sind 100 ml Zucker etwa 85 g.",
+          "Puderzucker ist noch lockerer, für ihn passen die Werte nicht. Beim Backen ist eine Waage genauer.",
+        ],
+      },
+    ],
+    sources: [
+      { label: "Bundeszentrum für Ernährung: Zuckergehalte schätzen (1 Würfel = 3 g, PDF)", url: "https://www.bzfe.de/fileadmin/resources/Ernaehrung_allgemein/Vorlage_Zuckergehalte_schaetzen.pdf" },
+      { label: "Küchenmaße: ein Cup (237 ml) Zucker wiegt 200 g", url: kitchenMeasuresUrl },
     ],
   },
   {
@@ -119,15 +433,37 @@ export const articles: Article[] = [
   },
   {
     slug: "saft-ist-nicht-automatisch-zuckerarm",
-    title: "Wie viel Zucker hat Saft wirklich?",
-    description: "Wie viel Zucker hat Saft? Orangensaft, Multivitaminsaft, Nektar und Fruchtsaftgetränke richtig lesen.",
+    title: "Wie viel Zucker hat Saft?",
+    description: "Zucker in Orangensaft, Apfelsaft, Multivitaminsaft und Traubensaft pro 100 ml und pro Glas, im Vergleich mit Cola.",
     minutes: 3,
-    body: [
-      "Saft fühlt sich oft anders an als Limonade, weil der Zucker aus Früchten stammt oder kein zusätzlicher Haushaltszucker zugesetzt wurde. Auf dem Etikett zählt trotzdem die gesamte Zuckermenge.",
-      "„Ohne Zuckerzusatz“ heißt daher nicht „zuckerarm“. Der natürlich enthaltene Fruchtzucker bleibt Teil der Nährwertangabe.",
-      "Bei Nektar, Fruchtsaftgetränken und großen Saftflaschen lohnt sich der Blick auf die Größe. Ein Glas Saft ist eine andere Menge als eine 1-Liter-Flasche im Kühlschrank.",
-      "Zuckerhaltig.de stellt Säfte neben Cola, Eistee, Limonade, Energy Drinks und Milchgetränke. Das bewertet die Getränke nicht gleich; es rechnet nur die Zuckerangaben nach derselben Logik.",
-      "Wenn du Saft einordnen willst, prüfe Zucker pro 100 ml, Packungsgröße und Produktart. Direktsaft, Nektar und Fruchtsaftgetränk können deutlich auseinanderliegen.",
+    updatedAt: "2026-12-23",
+    body: [],
+    sections: [
+      {
+        heading: "Hat Saft so viel Zucker wie Cola?",
+        paragraphs: [
+          "Fast. Apfel- und Multivitaminsaft liegen bei rund 10 g pro 100 ml, Coca-Cola bei 10,6 g. Orangensaft hat mit knapp 9 g etwas weniger, Traubensaft mit etwa 16,6 g deutlich mehr als Cola.",
+          "Dafür bringt Saft Vitamine und andere Stoffe aus der Frucht mit. Am Zucker ändert das nichts.",
+        ],
+      },
+      {
+        heading: "Was bedeutet „ohne Zuckerzusatz“ auf Saft?",
+        paragraphs: [
+          "Dass niemand Zucker dazugegeben hat. Der Zucker aus der Frucht ist trotzdem drin und steht in der Nährwerttabelle unter „davon Zucker“. Zuckerfrei dürfte ein Getränk erst ab höchstens 0,5 g pro 100 ml heißen, davon ist jeder Saft weit entfernt.",
+        ],
+      },
+      {
+        heading: "Zählt Zucker aus Saft zur Tagesgrenze?",
+        paragraphs: [
+          "Ja. WHO und DGE rechnen Zucker aus Fruchtsaft zum freien Zucker, von dem Erwachsene höchstens 50 g am Tag aufnehmen sollen. Ein Glas Apfelsaft mit 200 ml verbraucht davon schon 20 g. Zucker in ganzem Obst zählt nicht dazu.",
+          "Mit Wasser gemischt sinkt der Zucker im gleichen Maß. Halb Saft, halb Wasser bedeutet halb so viel Zucker im Glas.",
+        ],
+      },
+    ],
+    sources: [
+      consensusSource,
+      { label: "Deutscher Brauer-Bund: Nährwerte von Bier und anderen Getränken (Traubensaft)", url: beerTableUrl },
+      { label: "EU-Verordnung zu den Angaben zuckerarm und zuckerfrei", url: "https://eur-lex.europa.eu/eli/reg/2006/1924/oj?locale=de" },
     ],
   },
   {
@@ -191,20 +527,36 @@ export const articles: Article[] = [
   {
     slug: "eistee-zucker-im-alltag",
     title: "Wie viel Zucker hat Eistee?",
-    description: "Wie viel Zucker hat Eistee? Pfirsich, Zitrone und große Flaschen nach Zucker pro 100 ml prüfen.",
+    description: "Zucker in Eistee von Lipton, Fuze Tea, Pfanner, AriZona und Durstlöscher pro 100 ml, pro halbem Liter und pro Liter.",
     minutes: 3,
+    updatedAt: "2026-12-23",
     image: {
       src: "/images/wissen/eistee-zucker-illustration.webp",
       alt: "Symbolbild: Bernsteinfarbener Eistee mit Eis, Zitrone und Pfirsich",
       width: 1536,
       height: 1024,
     },
-    body: [
-      "Eistee wird oft nebenbei getrunken, fast wie Wasser. Genau deshalb wird sein Zuckerwert leicht unterschätzt.",
-      "Je nach Marke und Sorte schwankt Zucker pro 100 ml deutlich. Manche Eistees liegen niedriger, andere nähern sich klassischen Softdrinks. Zero- und Light-Varianten verändern den Vergleich noch einmal.",
-      "Die Flaschengröße ist besonders wichtig. Ein moderater 100-ml-Wert kann bei 1 Liter oder 1,5 Litern trotzdem viel Gesamtzucker ergeben.",
-      "Für den Vergleich reichen wenige Werte: Zucker pro 100 ml, Gesamtzucker pro Flasche und Zuckerwürfel. Dann sieht man schnell, ob ein Eistee nur leicht gesüßt ist oder als ganze Flasche deutlich ins Gewicht fällt.",
-      "Suchanfragen wie „Eistee Pfirsich Zucker“ oder „Eistee Zitrone Zucker pro 100 ml“ meinen meist eine konkrete Sorte. Genau dafür sind einzelne Produktseiten nützlicher als allgemeine Aussagen.",
+    body: [],
+    sections: [
+      {
+        heading: "Ist in Eistee mehr Zucker als in Cola?",
+        paragraphs: [
+          "Nein, kein Eistee in der Datenbank erreicht die 10,6 g von Coca-Cola. Durstlöscher Eistee kommt mit 8,8 g pro 100 ml am nächsten. Die meisten Sorten liegen zwischen 3 und 7 g.",
+          "Bei großen Packungen gleicht sich das wieder aus. Eine Flasche Fuze Tea Pfirsich mit 1,25 Litern enthält gut 86 g Zucker, eine 500-ml-Flasche Cola 53 g.",
+        ],
+      },
+      {
+        heading: "Wie viele Zuckerwürfel sind in einem Liter Eistee?",
+        paragraphs: [
+          "Bei Lipton Ice Tea Pfirsich sind es 10 Würfel, bei Fuze Tea Pfirsich 23 und bei Durstlöscher Eistee gut 29. Ein Würfel entspricht 3 g.",
+        ],
+      },
+      {
+        heading: "Welcher Eistee hat keinen Zucker?",
+        paragraphs: [
+          "Zero-Sorten von Lipton, Rauch und Durstlöscher stehen mit 0 g in der Datenbank, ebenso Fuze Tea Wassermelone Minze. Süß schmecken sie durch Süßstoffe. Ohne Zucker und ohne Süßstoff geht es mit selbst gekochtem, gekühltem Tee.",
+        ],
+      },
     ],
   },
   {

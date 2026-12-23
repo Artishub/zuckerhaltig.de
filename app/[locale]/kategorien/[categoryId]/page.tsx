@@ -97,6 +97,7 @@ export default async function CategoryPage({ params }: PageProps) {
         <div className={ui.sectionHead}><h2 id="editorial-title">{page.editorial.title}</h2></div>
         <div className={ui.prose}>
           {page.editorial.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+          {page.editorial.article && <p><Link href={page.editorial.article.href} className="font-semibold underline underline-offset-4">{page.editorial.article.label}</Link></p>}
         </div>
       </section>
 

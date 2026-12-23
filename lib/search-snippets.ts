@@ -1,5 +1,6 @@
 import { calculatePackageSugar, calculateSugarCubes, drinks, type Drink } from "@/lib/data/drinks";
-import { lowSugarMaxPer100Ml, sugarFreeMaxPer100Ml } from "@/lib/sugar-context";
+import { beerTypes, energyIntakeByAge, maxFreeSugarGrams, oatDrinks, sparklingLevels, sugarGramsPerMl, wineLevels } from "@/lib/content/sourced-values";
+import { lowSugarMaxPer100Ml, sugarFreeMaxPer100Ml, whoDailyLimitGrams } from "@/lib/sugar-context";
 
 // Search result title, meta description and opening sentence for pages with many impressions but few clicks
 // (Search Console, 16.10.2026). Every number is read from the drink data, so the snippet stays correct when a value changes.
@@ -97,6 +98,72 @@ Object.assign(articleSnippets, {
       title: `Saft und Zucker: Orangensaft ${g(juice.sugarPer100Ml)}, Cola ${g(cola.sugarPer100Ml)} pro 100 ml`,
       description: `hohes C Orange hat ${g(juice.sugarPer100Ml)} Zucker pro 100 ml, Coca-Cola ${g(cola.sugarPer100Ml)}. Ein 250-ml-Glas Orangensaft bringt ${g(perSize(juice, 250))} Zucker, so viel wie ${cubes(perSize(juice, 250))} Würfel.`,
       lead: `hohes C Orange hat ${g(juice.sugarPer100Ml)} Zucker pro 100 ml, Coca-Cola Classic ${g(cola.sugarPer100Ml)}. Ein 250-ml-Glas Orangensaft enthält damit ${g(perSize(juice, 250))} Zucker.`,
+    };
+  },
+  "wie-viel-zucker-am-tag": () => {
+    const cola = drink("coca-cola-classic-500");
+    const child = energyIntakeByAge[1];
+    const childLimit = maxFreeSugarGrams(Math.min(child.male, child.female));
+    return {
+      title: `Wie viel Zucker am Tag? Höchstens ${g(whoDailyLimitGrams)}, mit Rechner`,
+      description: `Erwachsene sollten höchstens ${g(whoDailyLimitGrams)} freien Zucker am Tag aufnehmen, Kinder ab 4 Jahren rund ${number.format(Math.round(childLimit))} g. Mit Tabelle nach Alter und Tagesrechner für Getränke.`,
+      lead: `Erwachsene sollten höchstens ${g(whoDailyLimitGrams)} freien Zucker am Tag aufnehmen, das sind rund ${cubes(whoDailyLimitGrams)} Würfel. Für Kinder liegt die Grenze niedriger. Eine 500-ml-Flasche Coca-Cola überschreitet sie mit ${g(per500(cola))} schon allein.`,
+    };
+  },
+  "cola-kalorien": () => {
+    const cola = drink("coca-cola-classic-500");
+    const pepsi = drink("pepsi-500");
+    const kcal = (item: Drink, ml: number) => `${number.format(Math.round(((item.nutritionPer100Ml?.energyKcal ?? 0) * ml) / 100))} kcal`;
+    return {
+      title: `Cola Kalorien: ${kcal(cola, 100)} pro 100 ml, ${kcal(cola, 500)} in 0,5 l`,
+      description: `Coca-Cola hat ${kcal(cola, 100)} pro 100 ml: ${kcal(cola, 330)} in der 330-ml-Dose, ${kcal(cola, 500)} in 0,5 l und ${kcal(cola, 1000)} im Liter. Mit Pepsi, Spezi und Cola Zero im Vergleich.`,
+      lead: `Coca-Cola hat ${kcal(cola, 100)} pro 100 ml. Eine 330-ml-Dose enthält ${kcal(cola, 330)}, eine 500-ml-Flasche ${kcal(cola, 500)} und ein Liter ${kcal(cola, 1000)}. Pepsi hat mit ${kcal(pepsi, 100)} pro 100 ml ein Drittel weniger, Cola Zero praktisch keine.`,
+    };
+  },
+  "bier-zucker": () => {
+    const sugar = (name: string) => beerTypes.find((beer) => beer.name.startsWith(name))!.sugar;
+    return {
+      title: `Bier Zucker: Pils ${g(sugar("Pils"))}, Radler ${g(sugar("Radler"))} pro 100 ml`,
+      description: `Zucker pro 100 ml: Pils ${g(sugar("Pils"))}, Weißbier ${g(sugar("Weißbier"))}, Radler ${g(sugar("Radler"))}, Malzbier ${g(sugar("Malztrunk"))}. Mit alkoholfreiem Bier, Marken und Werten für 0,5 l.`,
+      lead: `Bier hat kaum Zucker: Pils enthält ${g(sugar("Pils"))} pro 100 ml, ein halber Liter also rund ${g(sugar("Pils") * 5)}. Mehr steckt in Radler mit ${g(sugar("Radler"))}, in Malzbier mit ${g(sugar("Malztrunk"))} und in manchem alkoholfreien Bier.`,
+    };
+  },
+  "wein-sekt-zucker": () => {
+    const dryWine = wineLevels.find((level) => level.name === "trocken")!;
+    const drySparkling = sparklingLevels.find((level) => level.name === "trocken")!;
+    const glass = (dryWine.to! * 200) / 1000;
+    return {
+      title: "Zucker in Wein und Sekt: Tabelle von trocken bis süß",
+      description: `Trockener Wein hat höchstens ${g(dryWine.to!)} Zucker pro Liter, trockener Sekt ${drySparkling.from} bis ${drySparkling.to} g. Tabelle für trocken, halbtrocken, lieblich, süß und brut, pro Liter und Glas.`,
+      lead: `Trockener Wein hat höchstens ${g(dryWine.to!)} Restzucker pro Liter, ein Glas mit 0,2 Litern also höchstens ${g(glass)}. Beim Sekt bedeutet „trocken“ etwas anderes: Dort sind ${drySparkling.from} bis ${drySparkling.to} g pro Liter erlaubt.`,
+    };
+  },
+  "hafermilch-zucker": () => {
+    const most = Math.max(...oatDrinks.map((item) => item.sugar));
+    const oatly = oatDrinks.find((item) => item.name === "Oatly Barista Edition")!;
+    return {
+      title: `Hafermilch Zucker: 0 bis ${g(most)} pro 100 ml, 15 Sorten`,
+      description: `Oatly Barista hat ${g(oatly.sugar)} Zucker pro 100 ml, Sorten ohne Zucker 0 g. 15 Haferdrinks im Vergleich, dazu Kuhmilch, Mandel, Soja und Reis.`,
+      lead: `Haferdrinks haben zwischen 0 und ${g(most)} Zucker pro 100 ml, auch wenn „ohne Zuckerzusatz“ auf der Packung steht. Oatly Barista liegt bei ${g(oatly.sugar)}. Nur Sorten mit der Angabe „ohne Zucker“ oder „0 % Zucker“ kommen auf 0 bis 0,5 g.`,
+    };
+  },
+  "apfelschorle-zucker": () => {
+    const lift = drink("lift-apfelschorle-500");
+    const gerolsteiner = drink("gerolsteiner-apfelschorle-750");
+    const vio = drink("vio-schorle-apfel-250");
+    const cola = drink("coca-cola-classic-500");
+    return {
+      title: `Apfelschorle Zucker: Gerolsteiner ${g(gerolsteiner.sugarPer100Ml)}, Lift ${g(lift.sugarPer100Ml)}`,
+      description: `Zucker pro 100 ml: Gerolsteiner Apfelschorle ${g(gerolsteiner.sugarPer100Ml)}, Lift ${g(lift.sugarPer100Ml)}, ViO ${g(vio.sugarPer100Ml)}. In 0,5 l Lift stecken ${g(per500(lift))}, in Cola ${g(per500(cola))}. Mit Tabelle zum Selbermischen.`,
+      lead: `Fertige Apfelschorle hat meist 5 bis 7,5 g Zucker pro 100 ml. Eine 500-ml-Flasche Lift enthält ${g(per500(lift))}, eine gleich große Flasche Coca-Cola ${g(per500(cola))}.`,
+    };
+  },
+  "zuckerwuerfel-als-orientierung": () => {
+    const ml = (grams: number) => number.format(Math.round(grams / sugarGramsPerMl));
+    return {
+      title: "Zucker umrechnen: Gramm in ml, Teelöffel und Zuckerwürfel",
+      description: `100 g Zucker sind rund ${ml(100)} ml, 33 Zuckerwürfel oder 24 gestrichene Teelöffel. Rechner und Tabelle für Gramm, Milliliter, Löffel und Würfel.`,
+      lead: `100 g Zucker sind rund ${ml(100)} ml im Messbecher, 33 Zuckerwürfel oder 24 gestrichene Teelöffel. Ein Würfel wiegt 3 g, ein Teelöffel Zucker gut 4 g.`,
     };
   },
 } satisfies Record<string, () => SearchSnippet>);
