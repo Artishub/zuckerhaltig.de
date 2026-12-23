@@ -47,9 +47,10 @@
   box-shadow: var(--card-shadow);
 }
 
-/* Pages whose headings use the display font */
+/* Pages whose headings use the display font. The clip keeps the 100vw band below from adding a sideways scroll next to a visible scrollbar. */
 .displayPage {
   --heading-weight: 620;
+  overflow-x: clip;
 }
 
 /* Home hero */
