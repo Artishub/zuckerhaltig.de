@@ -44,6 +44,7 @@ Short videos live in `video/` (separate Remotion package, excluded from the app 
 - Allowlisted drinks additionally get hand-written notes, a variant comparison and FAQ from `lib/content/featured-drinks.ts`, plus Product JSON-LD. Notes only state facts the page does not already show.
 - The seed holds source data only. Derived values (package sugar, cubes, kcal, calculation text) and FAQ are computed at build time; `validate:data` rejects `computed`/`faq` fields in the seed.
 - Under the main number: drawn cubes (`components/sugar-cubes-graphic.tsx`), the share of the DGE 50 g orientation (`dgeSugarConsensusUrl` in `lib/sugar-context.ts`), and the block "Weniger Zucker, gleicher Geschmack" (`swapAlternatives` + `components/swap-calculator.tsx`). Each swap card has a `data-buy-slot` for a later, labelled purchase link.
+- `stagePageIds` in the page lists drinks whose top is the sugar stage (`components/sugar-stage.tsx`, also on the homepage; numbers from `lib/stage-drinks.ts`, drawing in `lib/sugar-wall.ts`). Pilot: `coca-cola-classic-500`.
 - Per-drink OpenGraph image: `app/[locale]/getraenke/[drinkId]/opengraph-image.tsx`.
 - All pages show an answer sentence and data-only facts from `lib/drink-facts.ts` (category rank and distance to average, brand rank, lower-sugar alternative or sugared original for zero drinks, size range, WHO 50 g share). A fact only renders when its data is complete. Do not add template sentences or generic FAQs to product pages; link to a Wissen article instead. The internal `note` field is not shown on pages.
 
