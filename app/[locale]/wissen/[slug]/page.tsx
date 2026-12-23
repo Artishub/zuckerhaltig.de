@@ -7,7 +7,7 @@ import { lowSugarMaxPer100Ml, whoDailyLimitGrams } from "@/lib/sugar-context";
 import { notFound } from "next/navigation";
 import { DrinkRows } from "@/components/seo-drink-list";
 import { articleBySlug, articles } from "@/lib/content/articles";
-import { calculatePackageSugar, drinks, type Drink } from "@/lib/data/drinks";
+import { calculatePackageSugar, drinks, sugarCubes, totalSugarGrams, type Drink } from "@/lib/data/drinks";
 import { averageSugar, drinksByCategory, formatNumber } from "@/lib/seo-drinks";
 import { SortableDrinkRows } from "@/components/sortable-drink-list";
 import { pageMetadata, siteUrl } from "@/lib/site";
@@ -67,6 +67,7 @@ export default async function ArticlePage({ params }: Props) {
       )}
       {article.slug === "cola-zucker-pro-100ml" && <ColaAnswer />}
       {article.slug === "cola-zero-light-und-klassisch" && <ZeroLightAnswer />}
+      {article.slug === "energy-drinks-zucker-vergleichen" && <EnergyCans />}
       {article.quickAnswer && (
         <section className="mt-8 rounded-lg border border-hair bg-mist p-6 shadow-card">
           <p className="text-sm font-semibold text-slate">Kurzantwort</p>
@@ -232,7 +233,15 @@ function ColaAnswer() {
 
 const zeroLightIds = ["coca-cola-classic-500", "coca-cola-zero-sugar-500", "coca-cola-light-500", "coca-cola-zero-sugar-zero-koffein-330", "pepsi-zero-330"];
 
-// Cola Zero vs. Light answered from the data: sugar and energy per 100 ml next to Classic.
+// Ingredients as listed by Coca-Cola Deutschland; every source is listed at the end of the article.
+const lightZeroDifferences = [
+  { label: "Süßstoffe", light: "Natriumcyclamat, Acesulfam K, Aspartam", zero: "Natriumcyclamat, Acesulfam K, Aspartam, Steviolglycoside" },
+  { label: "Säure", light: "Phosphorsäure, Citronensäure", zero: "Phosphorsäure, Natriumcitrate als Säureregulator" },
+  { label: "Koffein", light: "12 mg pro 100 ml", zero: "10 mg pro 100 ml" },
+  { label: "Eingeführt", light: "1983", zero: "2006" },
+];
+
+// Cola Zero vs. Light: first the difference in the recipe, then sugar and energy per 100 ml next to Classic.
 function ZeroLightAnswer() {
   const rows = zeroLightIds
     .map((id) => drinks.find((drink) => drink.id === id))
@@ -243,37 +252,102 @@ function ZeroLightAnswer() {
   if (!classic || !zero || !light) return null;
 
   return (
-    <section className="mt-8 rounded-lg border border-hair bg-mist p-6 shadow-card" aria-labelledby="zero-light-title">
-      <p className="text-sm font-semibold text-slate">Kurzantwort</p>
-      <h2 id="zero-light-title" className="mt-2 text-lg font-normal leading-8">
-        Beim Zucker gibt es zwischen {zero.name} und {light.name} keinen Unterschied. Sie unterscheiden sich in Rezeptur und Geschmack; welche Süßstoffe enthalten sind, steht in der Zutatenliste.
-      </h2>
-      <div className="mt-5 overflow-x-auto">
-        <table className="w-full border-collapse text-sm tabular-nums">
-          <caption className="sr-only">Zucker und Energie von Cola Classic, Zero und Light pro 100 ml und pro 500 ml</caption>
+    <>
+      <section className="mt-8 rounded-lg border border-hair bg-mist p-6 shadow-card" aria-labelledby="light-zero-difference-title">
+        <h2 id="light-zero-difference-title" className="text-[1.4rem] font-[750] leading-tight tracking-[-0.02em]">Was ist der Unterschied zwischen Cola Light und Cola Zero?</h2>
+        <p className="mt-3 text-lg leading-8">
+          Beide haben {formatNumber(zero.sugarPer100Ml)} g Zucker, der Unterschied liegt im Geschmack und in der Rezeptur. Cola Zero soll wie die klassische Cola schmecken, Cola Light hat eine eigene Aromamischung. Nur Zero enthält Steviolglycoside und Natriumcitrate, nur Light enthält Citronensäure und etwas mehr Koffein.
+        </p>
+        <table className="mt-5 w-full border-collapse text-sm">
+          <caption className="sr-only">Coca-Cola Light und Coca-Cola Zero Sugar: Süßstoffe, Säure, Koffein und Einführungsjahr</caption>
           <thead>
             <tr className="text-left text-sm text-slate">
-              <th scope="col" className="py-2 pr-3 font-semibold">Cola</th>
-              <th scope="col" className="px-3 py-2 text-right font-semibold">Zucker / 100 ml</th>
-              <th scope="col" className="px-3 py-2 text-right font-semibold">kcal / 100 ml</th>
-              <th scope="col" className="px-3 py-2 text-right font-semibold">Zucker / 500 ml</th>
+              <td className="py-2 pr-3" />
+              <th scope="col" className="px-2 py-2 font-semibold sm:px-3">Light</th>
+              <th scope="col" className="py-2 pl-2 font-semibold sm:pl-3">Zero Sugar</th>
+            </tr>
+          </thead>
+          <tbody className="align-top">
+            {lightZeroDifferences.map((row) => (
+              <tr key={row.label} className="border-t border-ash">
+                <th scope="row" className="py-2.5 pr-3 text-left font-medium">{row.label}</th>
+                <td className="hyphens-auto px-2 py-2.5 sm:px-3">{row.light}</td>
+                <td className="hyphens-auto py-2.5 pl-2 sm:pl-3">{row.zero}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p className="mt-3 text-xs leading-5 text-slate">Zutaten laut Coca-Cola Deutschland, geprüft am 23. Dezember 2026. Alle Quellen stehen am Ende des Artikels.</p>
+      </section>
+      <section className="mt-6 rounded-lg border border-hair bg-mist p-6 shadow-card" aria-labelledby="zero-light-title">
+        <h2 id="zero-light-title" className="text-[1.4rem] font-[750] leading-tight tracking-[-0.02em]">Zucker in Cola, Cola Zero und Cola Light</h2>
+        <div className="mt-5 overflow-x-auto">
+          <table className="w-full border-collapse text-sm tabular-nums">
+            <caption className="sr-only">Zucker und Energie von Cola Classic, Zero und Light pro 100 ml und pro 500 ml</caption>
+            <thead>
+              <tr className="text-left text-sm text-slate">
+                <th scope="col" className="py-2 pr-3 font-semibold">Cola</th>
+                <th scope="col" className="px-3 py-2 text-right font-semibold">Zucker / 100 ml</th>
+                <th scope="col" className="px-3 py-2 text-right font-semibold">kcal / 100 ml</th>
+                <th scope="col" className="px-3 py-2 text-right font-semibold">Zucker / 500 ml</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((drink) => (
+                <tr key={drink.id} className="border-t border-ash">
+                  <th scope="row" className="py-2.5 pr-3 text-left font-medium">
+                    <Link href={drinkPageHref(drink)} className="underline decoration-ash underline-offset-4 hover:decoration-ink">{drink.name}</Link>
+                  </th>
+                  <td className="px-3 py-2.5 text-right font-semibold">{formatNumber(drink.sugarPer100Ml)} g</td>
+                  <td className="px-3 py-2.5 text-right">{drink.nutritionPer100Ml ? formatNumber(drink.nutritionPer100Ml.energyKcal) : "/"}</td>
+                  <td className="px-3 py-2.5 text-right">{formatNumber(calculatePackageSugar(drink.sugarPer100Ml, 500))} g</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-3 text-xs leading-5 text-slate">Werte laut hinterlegter Quelle auf der jeweiligen Produktseite; 500-ml-Werte rechnerisch.</p>
+      </section>
+    </>
+  );
+}
+
+const energyCanIds = ["red-bull-energy-drink-250", "red-bull-energy-drink-355", "red-bull-energy-drink-473", "monster-energy-original-500", "red-bull-sugarfree-250", "monster-ultra-white-500"];
+
+function EnergyCans() {
+  const rows = energyCanIds
+    .map((id) => drinks.find((drink) => drink.id === id))
+    .filter((drink): drink is Drink => Boolean(drink));
+
+  return (
+    <section className="mt-8 rounded-lg border border-hair bg-mist p-6 shadow-card" aria-labelledby="energy-cans-title">
+      <h2 id="energy-cans-title" className="text-[1.4rem] font-[750] leading-tight tracking-[-0.02em]">Zucker pro Dose bei Red Bull und Monster</h2>
+      <div className="mt-4 overflow-x-auto">
+        <table className="w-full border-collapse text-sm tabular-nums">
+          <caption className="sr-only">Zucker in Red Bull und Monster nach Dosengröße, pro 100 ml, pro Dose und in Zuckerwürfeln</caption>
+          <thead>
+            <tr className="text-left text-sm text-slate">
+              <th scope="col" className="py-2 pr-3 font-semibold">Dose</th>
+              <th scope="col" className="px-2 py-2 text-right font-semibold sm:px-3">pro 100 ml</th>
+              <th scope="col" className="px-2 py-2 text-right font-semibold sm:px-3">pro Dose</th>
+              <th scope="col" className="py-2 pl-3 text-right font-semibold">Würfel</th>
             </tr>
           </thead>
           <tbody>
             {rows.map((drink) => (
               <tr key={drink.id} className="border-t border-ash">
                 <th scope="row" className="py-2.5 pr-3 text-left font-medium">
-                  <Link href={drinkPageHref(drink)} className="underline decoration-ash underline-offset-4 hover:decoration-ink">{drink.name}</Link>
+                  <Link href={drinkPageHref(drink)} className="underline decoration-ash underline-offset-4 hover:decoration-ink">{drink.name}</Link>, {drink.sizeMl} ml
                 </th>
-                <td className="px-3 py-2.5 text-right font-semibold">{formatNumber(drink.sugarPer100Ml)} g</td>
-                <td className="px-3 py-2.5 text-right">{drink.nutritionPer100Ml ? formatNumber(drink.nutritionPer100Ml.energyKcal) : "/"}</td>
-                <td className="px-3 py-2.5 text-right">{formatNumber(calculatePackageSugar(drink.sugarPer100Ml, 500))} g</td>
+                <td className="whitespace-nowrap px-2 py-2.5 text-right sm:px-3">{formatNumber(drink.sugarPer100Ml)} g</td>
+                <td className="whitespace-nowrap px-2 py-2.5 text-right font-semibold sm:px-3">{formatNumber(totalSugarGrams(drink) ?? 0)} g</td>
+                <td className="py-2.5 pl-3 text-right">{formatNumber(sugarCubes(drink) ?? 0)}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      <p className="mt-3 text-xs leading-5 text-slate">Werte laut hinterlegter Quelle auf der jeweiligen Produktseite; 500-ml-Werte rechnerisch.</p>
+      <p className="mt-3 text-xs leading-5 text-slate">Rechnerisch aus dem 100-ml-Wert, ein Würfel entspricht 3 g. Red Bull selbst nennt etwas weniger: 27 g für 250 ml, 37 g für 355 ml und 51 g für 473 ml.</p>
     </section>
   );
 }
@@ -338,15 +412,10 @@ function articleComparison(slug: string) {
       intro: "Beispiele aus der Datenbank. Ein Zuckerwürfel entspricht hier 3 g Zucker.",
       ids: ["coca-cola-classic-500", "fanta-orange-500", "sprite-500", "red-bull-energy-drink-250"],
     },
-    "energy-drinks-zucker-vergleichen": {
-      title: "Red Bull und Monster im Vergleich",
-      intro: "Der Zuckerwert pro 100 ml und die Dosenmenge gehören zusammen.",
-      ids: ["red-bull-energy-drink-250", "monster-mango-loco-500"],
-    },
     "bekannte-softdrinks-im-zuckervergleich": {
       title: "Bekannte Softdrinks vergleichen",
       intro: "Coca-Cola, Pepsi, Fanta, Sprite und Cola-Mix mit hinterlegtem Wert pro 100 ml und pro Packung.",
-      ids: ["coca-cola-classic-500", "pepsi-500", "fanta-orange-500", "sprite-500", "paulaner-spezi-500", "mezzo-mix-original-500"],
+      ids: ["coca-cola-classic-500", "pepsi-500", "fanta-orange-500", "sprite-500", "paulaner-spezi-500", "spezi-original-500", "mezzo-mix-original-500"],
     },
   };
   const config = configs[slug];
@@ -395,6 +464,10 @@ function relatedLinks(slug: string) {
   const links: Record<string, { href: string; label: string; description: string }[]> = {
     "bekannte-softdrinks-im-zuckervergleich": [
       { href: "/de/zuckersteuer", label: "Zuckersteuer-Rechner 2028", description: "Welcher Steuersatz auf Cola, Fanta, Sprite und Spezi kommt." },
+      { href: "/de/wissen/cola-zucker-pro-100ml", label: "Zucker in Cola", description: "Coca-Cola, Pepsi und weitere Colas pro Dose, Flasche und Liter." },
+      { href: "/de/marken/fanta", label: "Fanta-Sorten im Überblick", description: "Fanta Orange und alle weiteren Sorten nach Zucker pro 100 ml." },
+      { href: "/de/marken/sprite", label: "Sprite-Sorten im Überblick", description: "Sprite, Zero Sugar und Mint Chill nach Zucker pro 100 ml." },
+      { href: "/de/vergleiche/spezi-vs-mezzo-mix-zucker", label: "Spezi vs. Mezzo Mix", description: "Die beiden Cola-Mixe nach Zucker und Kalorien vergleichen." },
       { href: "/de/marken/pepsi", label: "Pepsi-Sorten im Überblick", description: "Pepsi Original, Zero Zucker und Varianten nach Zucker pro 100 ml." },
       { href: "/de/wissen/sugar-light-weniger-zucker-natuerlicher-geschmack", label: "Sugar Light & weniger Zucker", description: "Wie zuckerreduzierte Rezepturen im Vergleich abschneiden." },
       { href: "/de/wissen/getraenkeetiketten-naehrwerttabelle-verstehen", label: "Getränkeetiketten lesen", description: "Nährwerttabelle, Portionsgrößen und Zutaten richtig einordnen." },
@@ -490,6 +563,14 @@ function CategoryProductList({ categoryId, title, text }: { categoryId: string; 
 }
 
 // Search Console shows questions like "sind 5 g zucker auf 100 ml viel"; the answer comes from the drink data.
+const per100Examples = [
+  { drinkId: "coca-cola-classic-500", label: "Cola", href: "/de/wissen/cola-zucker-pro-100ml" },
+  { drinkId: "red-bull-energy-drink-250", label: "Red Bull", href: "/de/wissen/energy-drinks-zucker-vergleichen" },
+  { drinkId: "paulaner-spezi-500", label: "Paulaner Spezi", href: "/de/getraenke/paulaner-spezi-500" },
+  { drinkId: "sprite-500", label: "Sprite", href: "/de/marken/sprite" },
+  { drinkId: "fanta-orange-500", label: "Fanta Orange", href: "/de/marken/fanta" },
+];
+
 function Per100Benchmarks() {
   const rows = per100Benchmarks();
   const five = rows.find((row) => row.value === 5);
@@ -523,6 +604,19 @@ function Per100Benchmarks() {
           </tbody>
         </table>
       </div>
+      <p className="mt-5 leading-7">
+        Zucker pro 100 ml bei bekannten Getränken:{" "}
+        {per100Examples.map((example, index) => {
+          const drink = drinks.find((item) => item.id === example.drinkId);
+          return drink ? (
+            <span key={example.drinkId}>
+              {index > 0 && ", "}
+              <Link href={example.href} className="underline decoration-ash underline-offset-4 hover:decoration-ink">{example.label}</Link> {formatNumber(drink.sugarPer100Ml)} g
+            </span>
+          ) : null;
+        })}
+        .
+      </p>
     </section>
   );
 }
