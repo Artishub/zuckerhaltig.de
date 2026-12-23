@@ -153,8 +153,8 @@ export default async function DrinkDetailPage({ params }: PageProps) {
   );
   const heading = (
     <>
-      <p className={styles.meta}>{brandName} · {categoryName} · {sizeLabel(drink)}</p>
-      <h1 className={styles.title}>Wie viel Zucker hat {drink.name} in {sizeLabel(drink)}?</h1>
+      {!hasStage && <p className={styles.meta}>{brandName} · {categoryName} · {sizeLabel(drink)}</p>}
+      <h1 className={hasStage ? undefined : styles.title}>Wie viel Zucker hat {drink.name} in {sizeLabel(drink)}?</h1>
       <p className={ui.answer}>{answerText(drink)}</p>
       <p className={ui.heroSource}>{!hasStage && <LevelBadge level={sugarLevel(drink.sugarPer100Ml)} />}<span>Quelle: {drink.source}</span></p>
     </>

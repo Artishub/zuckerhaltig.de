@@ -32,28 +32,39 @@
   color: var(--stage-soft);
 }
 
+/* Heading and number start on one line, both rows of buttons end on one line. */
 .inner {
   display: grid;
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1fr);
   gap: clamp(2rem, 5vw, 4.5rem);
-  align-items: start;
   max-width: 1180px;
   margin: 0 auto;
-  padding: 1.75rem 1.25rem 2.25rem;
+  padding: 3.25rem 1.25rem 3rem;
+}
+
+.crumbs + .inner {
+  padding-top: 2.5rem;
 }
 
 .intro {
-  padding-top: 3.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
 
 .intro h1 {
-  margin: 0 0 1.1rem;
+  /* Minus the space above the capitals, so their tops meet the top of the number. */
+  margin: -0.1625em 0 1.1rem;
   font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
-  font-size: clamp(2.2rem, 4.9vw, 3.9rem);
+  font-size: clamp(2.2rem, 4.2vw, 3.6rem);
   font-weight: 650;
   line-height: 1.04;
   letter-spacing: -0.03em;
   text-wrap: pretty;
+}
+
+.intro h1 + p {
+  margin-top: 0;
 }
 
 /* :where keeps the paragraph styles of the drink page stronger. */
@@ -73,86 +84,9 @@
   outline-offset: 2px;
 }
 
-/* Search */
 .search {
-  position: relative;
-  max-width: 34rem;
+  width: 100%;
   margin-top: 1.75rem;
-}
-
-.field {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  height: 3.75rem;
-  padding: 0 1.1rem;
-  border-radius: 14px;
-  background: var(--field);
-  box-shadow: inset 0 0 0 2px var(--chosen);
-}
-
-.field svg {
-  flex: none;
-}
-
-.field input {
-  flex: 1;
-  min-width: 0;
-  height: 100%;
-  border: 0;
-  outline: none;
-  background: transparent;
-  color: inherit;
-  font-size: 1.1rem;
-}
-
-.field input:focus-visible {
-  outline: none;
-}
-
-.field input::placeholder {
-  color: var(--stage-soft);
-  opacity: 1;
-}
-
-.field:focus-within {
-  box-shadow: inset 0 0 0 3px var(--chosen);
-}
-
-.hits {
-  position: absolute;
-  z-index: 20;
-  inset-inline: 0;
-  top: calc(100% + 0.4rem);
-  margin: 0;
-  padding: 0.35rem;
-  list-style: none;
-  border-radius: 14px;
-  background: var(--field);
-  box-shadow: 0 24px 50px -18px rgba(16, 38, 30, 0.55);
-}
-
-.hits[hidden] {
-  display: none;
-}
-
-.hits li {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.7rem 0.75rem;
-  border-radius: 9px;
-  line-height: 1.35;
-  cursor: pointer;
-}
-
-.hits li span:last-child:not(:first-child) {
-  flex: none;
-  color: var(--stage-soft);
-}
-
-.hits li[aria-selected="true"] {
-  background: var(--stage);
 }
 
 .quick {
@@ -177,72 +111,87 @@
   text-decoration-color: currentColor;
 }
 
-.intro .sizes {
-  margin-top: 1.4rem;
+/* Choices as one bar */
+.bar {
+  max-width: 100%;
+  padding: 3px;
+  border-radius: 13px;
+  box-shadow: inset 0 0 0 1.5px var(--stage-line);
 }
 
-/* Result */
-.name {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-  margin: 0;
-  font-size: 1.15rem;
-}
-
-.name strong {
-  font-weight: 650;
-}
-
-.name a {
-  display: inline-flex;
+.bar button {
   flex: none;
-  align-items: center;
-  gap: 0.3rem;
-  font-size: 1rem;
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
-}
-
-.sizes {
-  position: relative;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin-top: 0.6rem;
-}
-
-.sizes button {
-  flex: none;
-  min-height: 2.5rem;
+  min-height: 2.65rem;
   padding: 0 0.7rem;
   border: 0;
   border-radius: 10px;
   background: none;
-  box-shadow: inset 0 0 0 1.5px var(--stage-line);
+  font-weight: 550;
 }
 
-.sizes button:hover {
-  box-shadow: inset 0 0 0 1.5px var(--chosen);
+.bar button:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
 }
 
-.sizes button[aria-pressed="true"],
-.period button[aria-pressed="true"] {
+.bar button[aria-pressed="true"] {
   background: var(--chosen);
-  box-shadow: none;
   color: var(--chosen-ink);
+  text-decoration: none;
 }
 
+.sizes {
+  max-width: 100%;
+  margin-top: auto;
+  padding-top: 1.5rem;
+}
+
+.sizes p {
+  margin: 0 0 0.6rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.sizes .bar {
+  width: fit-content;
+}
+
+/* Many sizes scroll sideways inside the bar. */
+.sizes .bar div {
+  position: relative;
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-radius: 10px;
+}
+
+.sizes .bar div:has(:nth-child(8)) button {
+  padding-inline: 0.36rem;
+  font-size: 0.9rem;
+}
+
+/* Result */
 .number {
   display: flex;
   align-items: last baseline;
   gap: 0.8rem;
-  margin: 1.1rem 0 0;
+  margin: 0;
   line-height: 1.15;
 }
 
+.number a {
+  display: inline-block;
+  text-decoration: underline;
+  text-decoration-color: var(--stage-line);
+  text-underline-offset: 0.2em;
+}
+
+.number a:hover {
+  text-decoration-color: currentColor;
+}
+
 .number b {
+  margin: -0.0725em 0 0 -0.04em;
   font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
   font-size: clamp(4.5rem, 8.5vw, 7rem);
   font-weight: 700;
@@ -265,7 +214,7 @@
 .wall {
   position: relative;
   margin-top: 0.75rem;
-  aspect-ratio: 1.75;
+  aspect-ratio: 1.9;
   border-bottom: 3px solid var(--chosen);
 }
 
@@ -299,6 +248,7 @@
   gap: 0.5rem;
   margin: 0.6rem 0 0;
   font-size: 0.95rem;
+  line-height: 1.5;
   visibility: hidden;
 }
 
@@ -317,23 +267,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.6rem;
-  margin-top: 0.9rem;
-}
-
-.period {
-  display: flex;
-  padding: 3px;
-  border-radius: 13px;
-  box-shadow: inset 0 0 0 1.5px var(--stage-line);
-}
-
-.period button {
-  min-height: 2.65rem;
-  padding: 0 0.7rem;
-  border: 0;
-  border-radius: 10px;
-  background: none;
-  font-weight: 550;
+  margin-top: 0.6rem;
 }
 
 .swap {
@@ -373,19 +307,35 @@
   }
 }
 
+/* Where the sizes do not all fit, the ends of the bar fade out. */
+@media (max-width: 1160px) {
+  .sizes .bar div:has(:nth-child(8)) {
+    padding-inline: 0.9rem;
+    mask-image: linear-gradient(90deg, transparent, #000 0.9rem calc(100% - 0.9rem), transparent);
+  }
+}
+
 @media (max-width: 860px) {
-  .inner {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.6rem;
-    padding: 1.4rem 1.25rem 2rem;
+  .inner,
+  .crumbs + .inner {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 1.6rem 1.25rem 2rem;
   }
 
   .crumbs + .inner {
-    padding-top: 0;
+    padding-top: 1.25rem;
   }
 
+  /* One column: the search for another drink moves below the result. */
   .intro {
-    padding-top: 0;
+    display: contents;
+  }
+
+  .search.otherSearch {
+    order: 1;
+    margin-top: 1.75rem;
   }
 
   .intro h1 {
@@ -396,20 +346,31 @@
     font-size: 1rem;
   }
 
-  .sizes {
-    flex-wrap: nowrap;
-    margin-inline: -1.25rem;
-    padding: 3px 1.25rem;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  .sizes button {
-    min-height: 2.75rem;
-    padding-inline: 0.8rem;
-  }
-
   .search {
     margin-top: 1.1rem;
+  }
+
+  .sizes {
+    align-self: flex-start;
+    margin-block: 0 1.6rem;
+    padding-top: 1rem;
+  }
+
+  .sizes p {
+    margin-bottom: 0.4rem;
+  }
+
+  .bar button {
+    min-height: 2.75rem;
+  }
+
+  .sizes .bar div:has(:nth-child(5)) {
+    padding-inline: 0.9rem;
+    mask-image: linear-gradient(90deg, transparent, #000 0.9rem calc(100% - 0.9rem), transparent);
+  }
+
+  .sizes .bar div:has(:nth-child(8)) button {
+    padding-inline: 0.7rem;
+    font-size: 1rem;
   }
 }

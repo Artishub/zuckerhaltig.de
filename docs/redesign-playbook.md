@@ -128,8 +128,8 @@ Live seit dem Redesign-Release (Oktober 2026). Gemeinsame Bausteine liegen in `c
 | Seitenstil | `ui.module.css` (`.page`, `.section`, `.sectionHead`, `.card`) | Container 1180px, Abschnitte mit 5rem Abstand, H2 ohne Eyebrow darüber. |
 | Tailwind-Abschnitt | `section.tsx` (`Section`, `cardClass`, `textLinkClass`) | Gleiche Optik für Seiten, die mit Tailwind gebaut sind. |
 | Seitenkopf | `PageHero` in `components/seo-drink-list.tsx` | H1 plus ein Satz. Kein Kicker. |
-| Zucker-Bühne | `components/sugar-stage.tsx` | Kopf der Startseite und der Coca-Cola-Seite: H1 links, Zucker einer Packung als Würfelwand rechts. Größe, Jahr und Tausch umschaltbar, alles über 50 g ist karamellfarben. Zahlen kommen fertig aus `lib/stage-drinks.ts`. |
-| Suchfeld mit Sofort-Treffern | in `sugar-stage.tsx` | Suche über Marke, Name und Kategorie, normalisiert, höchstens 8 Treffer, meistgesuchte zuerst. |
+| Zucker-Bühne | `components/sugar-stage.tsx` | Kopf der Startseite und der Coca-Cola-Seite: Links Frage, Suche und Größe, rechts nur das Ergebnis mit Würfelwand. Überschrift und Zahl beginnen auf einer Linie, die Schalter unten stehen auf einer Linie. Jahr und Tausch umschaltbar, alles über 50 g ist karamellfarben. Zahlen kommen fertig aus `lib/stage-drinks.ts`. |
+| Suchfeld mit Sofort-Treffern | `components/drink-search.tsx` | Auf der Startseite wechselt die Suche das Getränk auf der Bühne, auf der Coca-Cola-Seite öffnet sie die Seite des Getränks (`other-drink-search.tsx`). Suche über Marke, Name und Kategorie, normalisiert, höchstens 8 Treffer, meistgesuchte zuerst. |
 | Einstufungs-Badge | `level-badge.tsx` | Nur zeigen, wenn es unterscheidet (Tabellen blenden die Spalte aus, wenn alle Zeilen gleich sind; Klassiker-Karten zeigen nur „zuckerfrei“/„zuckerarm“). |
 | Klassiker als Würfeltürme | `components/cube-shelf.tsx` (`CubeShelf`, `CubeStrip`) | Alle Türme im selben Maßstab, nach Zucker sortiert. `CubeStrip` zeichnet eine Packung in Tabellenzeilen. |
 | Zuckerskala (alle Produkte) | `sugar-strip-plot.tsx` | Punktdiagramm auf dunkler Bühne (`.stage`). |

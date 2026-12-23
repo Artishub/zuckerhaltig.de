@@ -46,7 +46,7 @@ const featuredRotation = [
 ];
 
 // Shown as quick picks under the search (most impressions in Search Console).
-const quickIds = ["coca-cola-classic-500", "fanta-orange-500", "red-bull-energy-drink-250", "paulaner-spezi-500"];
+const quickIds = ["coca-cola-classic-500", "fanta-orange-500", "red-bull-energy-drink-250"];
 
 function findDrink(id: string) {
   return drinks.find((drink) => drink.id === id);

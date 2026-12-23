@@ -17,7 +17,8 @@ export type AnalyticsEvent =
   | "sugar_calculator_share"
   | "stage_size"
   | "stage_year"
-  | "stage_swap";
+  | "stage_swap"
+  | "stage_search_open";
 
 export function trackEvent(name: AnalyticsEvent, params: Record<string, string | number> = {}) {
   if (typeof window === "undefined") return;
