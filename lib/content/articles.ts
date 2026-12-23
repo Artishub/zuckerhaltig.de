@@ -135,33 +135,57 @@ export const articles: Article[] = [
     title: "Energy Drink Zucker: Red Bull, Monster und 500-ml-Dosen",
     description: "Wie viel Zucker haben Red Bull und Monster? Energy Drinks nach Zucker pro 100 ml, Dose und Zuckerwürfeln vergleichen.",
     minutes: 3,
-    updatedAt: "2026-07-31",
+    updatedAt: "2026-12-23",
     image: {
       src: "/images/wissen/energy-drinks-zucker-illustration.webp",
       alt: "Symbolbild: Zwei markenfreie Energy-Drink-Dosen in unterschiedlicher Größe",
       width: 1536,
       height: 1024,
     },
-    quickAnswer: "Der Zuckerwert hängt von Marke, Sorte und Dose ab. Bei 11 g Zucker pro 100 ml enthält eine 250-ml-Dose 27,5 g, eine 500-ml-Dose 55 g.",
     body: [
-      "Bei Energy Drinks hängt die Antwort stark von Sorte und Dose ab. Original, Mango, Kirsche, Tropical oder Zero können nah beieinander liegen, müssen es aber nicht.",
-      "250 ml und 500 ml machen einen großen Unterschied. 11 g Zucker pro 100 ml ergeben bei 500 ml bereits 55 g Zucker pro Dose.",
-      "Der 100-ml-Wert zeigt, wie süß die Rezeptur ist. Der Gesamtwert zeigt, was beim Trinken der ganzen Dose zusammenkommt. Beide Werte gehören zusammen.",
-      "Neben Zucker spielen Koffein, Säuren, Süßstoffe und Gewohnheit eine Rolle. Diese Seite bleibt bewusst bei Zucker- und Nährwertdaten, damit die Produkte vergleichbar bleiben.",
-      "Für Suchanfragen wie „Monster Zucker 500 ml“ oder „Red Bull Zucker pro Dose“ zählt deshalb nicht nur die Marke. Entscheidend sind Sorte und konkrete Dose.",
+      "Die Red Bull Editions mit Zucker liegen in unserer Datenbank ebenfalls bei 11 g pro 100 ml, Red Bull Sugarfree bei 0 g. Bei Monster haben Zero Sugar und die Ultra-Sorten 0 g Zucker.",
+      "Eine 500-ml-Dose mit 11 g pro 100 ml enthält 55 g Zucker. Das ist mehr als die 50 g, die die WHO als Obergrenze für einen ganzen Tag nennt.",
+    ],
+    sources: [
+      { label: "Red Bull Deutschland: Zucker pro Dose (geprüft am 23. Dezember 2026)", url: "https://www.redbull.com/de-de/energydrink/questions/wieviel-zucker-ist-in-einer-dose-red-bull" },
     ],
   },
   {
     slug: "cola-zero-light-und-klassisch",
-    title: "Wie viel Zucker hat Cola, Cola Zero und Cola Light?",
-    description: "Wie viel Zucker hat Cola Zero, Cola Light und klassische Cola? Zucker pro 100 ml und pro Flasche vergleichen.",
+    title: "Cola Light und Cola Zero: Unterschied und Zuckergehalt",
+    description: "Cola Light und Cola Zero im Vergleich: Zucker, Süßungsmittel, Säure und Koffein nebeneinander.",
     minutes: 3,
-    body: [
-      "Klassische Cola, Cola Zero und Cola Light gehören nicht in denselben Topf. Classic enthält in der Regel deutlich Zucker; Zero- und Light-Varianten sind meist mit wenig oder keinem Zucker deklariert.",
-      "Wer nach „Wie viel Zucker hat Coca-Cola?“ sucht, sollte auf die genaue Variante achten. Classic, Zero, Light, Vanilla, Cherry oder Lemon können andere Werte haben.",
-      "Auch die Größe zählt. 330 ml, 500 ml und 1 Liter führen bei gleichem 100-ml-Wert zu anderen Gesamtmengen.",
-      "Zero heißt nicht, dass alle Ernährungsfragen erledigt sind. Der Zuckerwert ist niedrig, aber Süßstoffe, Koffein und Trinkgewohnheiten bleiben eigene Themen.",
-      "Der praktische Vergleich läuft über die Produktseiten: Zucker pro 100 ml prüfen, Gesamtzucker ansehen, ähnliche Varianten nebeneinander legen.",
+    updatedAt: "2026-12-23",
+    body: [],
+    sections: [
+      {
+        heading: "Welche Süßungsmittel sind in Cola Light und Cola Zero?",
+        paragraphs: [
+          "Natriumcyclamat, Acesulfam K und Aspartam stehen bei beiden auf der Zutatenliste. Bei Coca-Cola Zero Sugar kommen Steviolglycoside dazu, in der Variante ohne Koffein fehlen sie. Wie viel von jedem Süßungsmittel enthalten ist, gibt Coca-Cola auf den Produktseiten nicht an.",
+        ],
+      },
+      {
+        heading: "Hat Cola Light oder Cola Zero mehr Koffein?",
+        paragraphs: [
+          "Cola Light hat etwas mehr: 12 mg Koffein pro 100 ml. Cola Zero kommt wie die klassische Cola auf 10 mg. In einer 330-ml-Dose sind das rund 40 mg und 33 mg.",
+          "Auf den deutschen Produktseiten nennt Coca-Cola keine Menge. Die Werte für Light und Zero stammen von Utopia und der Stuttgarter Zeitung. Ohne Koffein gibt es beide auch, als Coca-Cola light koffeinfrei und als Zero Sugar Zero Koffein.",
+        ],
+      },
+      {
+        heading: "Ist in Cola Light Zucker?",
+        paragraphs: [
+          "Nein. Coca-Cola gibt für Light und für Zero Sugar 0 g Zucker pro 100 ml an. Zuckerfrei darf ein Getränk in der EU heißen, wenn es höchstens 0,5 g pro 100 ml enthält. Auf beide fällt ab 2028 auch keine Zuckersteuer an.",
+        ],
+      },
+    ],
+    sources: [
+      { label: "Coca-Cola Deutschland: Zutaten von Coca-Cola light (geprüft am 23. Dezember 2026)", url: "https://www.coca-cola.com/de/de/brands/coca-cola-light" },
+      { label: "Coca-Cola Deutschland: Zutaten von Coca-Cola Zero Sugar (geprüft am 23. Dezember 2026)", url: "https://www.coca-cola.com/de/de/brands/coca-cola-zero-sugar" },
+      { label: "Coca-Cola Deutschland: 20 Jahre Coca-Cola Zero Sugar", url: "https://www.coca-cola.com/de/de/media-center/coca-cola-20-jahre-zero" },
+      { label: "Coca-Cola Österreich: Geschmack von Zero Zucker und light", url: "https://www.coca-cola.com/at/de/about-us/faq/unterschied-coca-cola-zero-zucker-und-coca-cola-light" },
+      { label: "Utopia: Coca-Cola Light und Cola Zero, Koffein", url: "https://utopia.de/ratgeber/coca-cola-light-vs-cola-zero-macht-das-einen-unterschied_607375/" },
+      { label: "Stuttgarter Zeitung: Coca-Cola light und Coca-Cola Zero, Koffein", url: "https://www.stuttgarter-zeitung.de/wissen/unterschied-cola-light-cola-zero-mhsd-78938995.html" },
+      { label: "EU-Verordnung zu den Angaben zuckerarm und zuckerfrei", url: "https://eur-lex.europa.eu/eli/reg/2006/1924/oj?locale=de" },
     ],
   },
   {
@@ -214,16 +238,40 @@ export const articles: Article[] = [
     slug: "bekannte-softdrinks-im-zuckervergleich",
     title: "Softdrinks im Zuckervergleich: Cola, Fanta, Sprite und Spezi",
     description: "Zuckergehalt von Coca-Cola, Pepsi, Fanta, Sprite und Spezi pro 100 ml und pro Flasche vergleichen. Mit Quellen und Zuckerwürfeln.",
-    minutes: 6,
-    updatedAt: "2026-07-31",
-    body: [
-      "Coca-Cola Classic ist in der Datenbank mit 10,6 g Zucker pro 100 ml hinterlegt. Bei 500 ml sind das rechnerisch 53 g Zucker. Coca-Cola Vanilla liegt mit 11,1 g pro 100 ml etwas höher; eine 500-ml-Flasche kommt auf 55,5 g.",
-      "Pepsi ist mit 7 g Zucker pro 100 ml erfasst, eine 500-ml-Flasche kommt auf 35 g. Rezepturen unterscheiden sich je nach Markt, Sorte und Quelle; der konkrete Datensatz zählt.",
-      "Fanta Orange liegt in den hinterlegten deutschen Angaben bei 7,6 g pro 100 ml. Bei 500 ml ergeben sich 38 g Zucker. Fanta Exotic, Fanta Grape oder Fanta Pineapple können anders ausfallen, vor allem wenn Daten aus internationalen Produkten oder Händlerinformationen stammen.",
-      "Spezi und Cola-Mix sind keine kleine Randkategorie. Paulaner Spezi ist mit 9,2 g Zucker pro 100 ml erfasst, Mezzo Mix Original mit 7,9 g. Bei großen Flaschen wächst der Abstand zwischen 100-ml-Wert und Gesamtzucker schnell.",
-      "Sprite, 7UP, Sinalco, Orangina und Mountain Dew zeigen dasselbe Muster: Der Name sagt weniger als die Nährwerttabelle. Manche Sorten liegen nahe an klassischen Softdrinks, andere sind als Zero- oder Light-Variante fast ohne Zucker hinterlegt.",
-      "Für einen fairen Softdrink-Vergleich reichen zwei Rechnungen. Erstens: Zucker pro 100 ml, damit alle Produkte auf derselben Basis stehen. Zweitens: Zucker pro Packung, weil 330 ml, 500 ml, 1 Liter und 1,5 Liter im Alltag nicht dasselbe sind.",
-      "Die Zuckerwürfel helfen beim Gefühl für die Menge. Zuckerhaltig.de rechnet mit 3 g pro Würfel. Eine 500-ml-Flasche mit 53 g Zucker liegt damit bei rund 17,7 Würfeln. Das klingt anders als „10,6 g pro 100 ml“.",
+    minutes: 3,
+    updatedAt: "2026-12-23",
+    body: [],
+    sections: [
+      {
+        heading: "Wie viel Zucker haben Cola und Pepsi?",
+        paragraphs: [
+          "Coca-Cola Classic hat 10,6 g Zucker pro 100 ml, eine 500-ml-Flasche enthält 53 g. Pepsi hat 7 g pro 100 ml und kommt in 500 ml auf 35 g. Coca-Cola Vanilla liegt mit 11,1 g pro 100 ml etwas über der klassischen Cola.",
+        ],
+      },
+      {
+        heading: "Wie viel Zucker hat Fanta?",
+        paragraphs: [
+          "Fanta Orange hat 7,6 g Zucker pro 100 ml, eine 500-ml-Flasche enthält 38 g. Fanta Orange ohne Zucker liegt bei 0,3 g pro 100 ml. Importierte Sorten können deutlich abweichen, hier zählt die Nährwerttabelle auf der Dose.",
+        ],
+      },
+      {
+        heading: "Wie viel Zucker hat Sprite?",
+        paragraphs: [
+          "Sprite hat 7,9 g Zucker pro 100 ml, eine 500-ml-Flasche enthält 39,5 g. Sprite Zero Sugar hat 0 g.",
+        ],
+      },
+      {
+        heading: "Wie viel Zucker hat Spezi?",
+        paragraphs: [
+          "Paulaner Spezi hat 9,2 g Zucker pro 100 ml, Spezi Original 9,8 g und Mezzo Mix 7,9 g. Eine 500-ml-Flasche enthält damit 46 g, 49 g oder 39,5 g Zucker. Paulaner Spezi Zero kommt auf 0,5 g pro 100 ml.",
+        ],
+      },
+      {
+        heading: "Wie viele Zuckerwürfel sind das?",
+        paragraphs: [
+          "Wir rechnen mit 3 g pro Würfel. 500 ml Coca-Cola entsprechen rund 17,7 Würfeln, 500 ml Paulaner Spezi 15,3 und 500 ml Fanta Orange 12,7.",
+        ],
+      },
     ],
   },
   {
