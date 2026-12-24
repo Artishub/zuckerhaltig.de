@@ -4,7 +4,7 @@ import { canonicalPackageDrinkId, drinks, totalSugarGrams, uniqueProductRepresen
 import { drinkPageHref } from "@/lib/page-routing";
 import { averageSugarPer100Ml, sugarLevel, type SugarLevel } from "@/lib/sugar-context";
 
-// Compact drink view model for the shared UI components (search, tables, strip plot).
+// Compact drink view model for the shared UI components (tables, strip plot, cube shelf).
 
 export type DrinkSummary = {
   id: string;
@@ -37,12 +37,6 @@ export function summarize(drink: Drink): DrinkSummary {
     total: totalSugarGrams(drink),
     level: sugarLevel(drink.sugarPer100Ml),
   };
-}
-
-export function productSummaries() {
-  return uniqueProductRepresentatives(drinks)
-    .map(summarize)
-    .sort((a, b) => a.name.localeCompare(b.name, "de"));
 }
 
 export function categoryStats() {

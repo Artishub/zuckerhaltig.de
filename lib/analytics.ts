@@ -15,7 +15,11 @@ export type AnalyticsEvent =
   | "daily_sugar_add"
   | "compare_share"
   | "tax_calculator_select"
-  | "sugar_calculator_share";
+  | "sugar_calculator_share"
+  | "stage_size"
+  | "stage_year"
+  | "stage_swap"
+  | "stage_search_open";
 
 export function trackEvent(name: AnalyticsEvent, params: Record<string, string | number> = {}) {
   if (typeof window === "undefined") return;

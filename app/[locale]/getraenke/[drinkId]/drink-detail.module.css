@@ -171,3 +171,17 @@
     gap: 0.8rem;
   }
 }
+
+/* Package size with its cubes next to it, below it on phones */
+.sizeCell {
+  display: grid;
+  gap: 0.35rem;
+  justify-items: start;
+}
+
+@media (min-width: 861px) {
+  .sizeCell {
+    grid-template-columns: 5rem minmax(0, 30rem);
+    align-items: center;
+  }
+}

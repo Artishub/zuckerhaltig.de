@@ -1,0 +1,376 @@
+.stage {
+  --stage: #eaf9a8;
+  --stage-ink: #17201d;
+  --stage-soft: #3d5145;
+  --stage-line: rgba(31, 69, 57, 0.38);
+  --chosen: #1f4539;
+  --chosen-ink: #ffffff;
+  --field: #ffffff;
+  background: var(--stage);
+  color: var(--stage-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+:global(.dark) .stage {
+  --stage: #1a3b30;
+  --stage-ink: #f3f7ef;
+  --stage-soft: #c3d4c8;
+  --stage-line: rgba(216, 243, 106, 0.38);
+  --chosen: #d8f36a;
+  --chosen-ink: #17201d;
+  --field: #10261e;
+}
+
+.crumbs {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 1rem 1.25rem 0;
+}
+
+.crumbs nav {
+  margin: 0;
+  color: var(--stage-soft);
+}
+
+/* Heading and number start on one line, both rows of buttons end on one line. */
+.inner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 3.25rem 1.25rem 3rem;
+}
+
+.crumbs + .inner {
+  padding-top: 2.5rem;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.intro h1 {
+  /* Minus the space above the capitals, so their tops meet the top of the number. */
+  margin: -0.1625em 0 1.1rem;
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(2.2rem, 4.2vw, 3.6rem);
+  font-weight: 650;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  text-wrap: pretty;
+}
+
+.intro h1 + p {
+  margin-top: 0;
+}
+
+/* :where keeps the paragraph styles of the drink page stronger. */
+:where(.intro > p) {
+  max-width: 34rem;
+  font-size: 1.12rem;
+  line-height: 1.55;
+}
+
+.stage button {
+  color: inherit;
+  cursor: pointer;
+}
+
+.stage :focus-visible {
+  outline: 3px solid var(--chosen);
+  outline-offset: 2px;
+}
+
+.search {
+  width: 100%;
+  margin-top: 1.75rem;
+}
+
+.quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.1rem;
+  margin-top: 0.5rem;
+}
+
+.quick button {
+  min-height: 2.25rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  text-decoration-color: var(--stage-line);
+  text-underline-offset: 0.3em;
+}
+
+.quick button:hover,
+.quick button[aria-pressed="true"] {
+  text-decoration-color: currentColor;
+}
+
+/* Choices as one bar */
+.bar {
+  max-width: 100%;
+  padding: 3px;
+  border-radius: 13px;
+  box-shadow: inset 0 0 0 1.5px var(--stage-line);
+}
+
+.bar button {
+  flex: none;
+  min-height: 2.65rem;
+  padding: 0 0.7rem;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  font-weight: 550;
+}
+
+.bar button:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.bar button[aria-pressed="true"] {
+  background: var(--chosen);
+  color: var(--chosen-ink);
+  text-decoration: none;
+}
+
+.sizes {
+  max-width: 100%;
+  margin-top: auto;
+  padding-top: 1.5rem;
+}
+
+.sizes p {
+  margin: 0 0 0.6rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.sizes .bar {
+  width: fit-content;
+}
+
+/* Many sizes scroll sideways inside the bar. */
+.sizes .bar div {
+  position: relative;
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-radius: 10px;
+}
+
+.sizes .bar div:has(:nth-child(8)) button {
+  padding-inline: 0.36rem;
+  font-size: 0.9rem;
+}
+
+/* Result */
+.number {
+  display: flex;
+  align-items: last baseline;
+  gap: 0.8rem;
+  margin: 0;
+  line-height: 1.15;
+}
+
+.number a {
+  display: inline-block;
+  text-decoration: underline;
+  text-decoration-color: var(--stage-line);
+  text-underline-offset: 0.2em;
+}
+
+.number a:hover {
+  text-decoration-color: currentColor;
+}
+
+.number b {
+  margin: -0.0725em 0 0 -0.04em;
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(4.5rem, 8.5vw, 7rem);
+  font-weight: 700;
+  line-height: 0.86;
+  letter-spacing: -0.04em;
+}
+
+.number span {
+  font-size: clamp(1.1rem, 1.7vw, 1.35rem);
+  font-weight: 600;
+}
+
+.note {
+  min-height: 3em;
+  margin: 0.8rem 0 0;
+  color: var(--stage-soft);
+  line-height: 1.5;
+}
+
+.wall {
+  position: relative;
+  margin-top: 0.75rem;
+  aspect-ratio: 1.9;
+  border-bottom: 3px solid var(--chosen);
+}
+
+.wall svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.days {
+  position: absolute;
+  inset: 0;
+  background-repeat: repeat;
+  background-position: 0 100%;
+}
+
+.empty {
+  position: absolute;
+  bottom: 1rem;
+  left: 0;
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.key {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.6rem 0 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  visibility: hidden;
+}
+
+.key[data-shown="true"] {
+  visibility: visible;
+}
+
+.key i {
+  width: 0.95rem;
+  height: 0.95rem;
+  border-radius: 3px;
+  background: #c8692a;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.6rem;
+}
+
+.swap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0 0.8rem;
+  border: 0;
+  border-radius: 13px;
+  background: none;
+  box-shadow: inset 0 0 0 1.5px var(--stage-line);
+  font-weight: 550;
+  text-align: start;
+  transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.swap:hover {
+  box-shadow: inset 0 0 0 1.5px var(--chosen);
+}
+
+.swap:active {
+  transform: scale(0.98);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wall :global(.cube) {
+    animation: drop 380ms cubic-bezier(0.23, 1, 0.32, 1) backwards;
+    animation-delay: calc(var(--i) * 14ms);
+  }
+
+  @keyframes drop {
+    from {
+      transform: translateY(-46px);
+      opacity: 0;
+    }
+  }
+}
+
+/* Where the sizes do not all fit, the ends of the bar fade out. */
+@media (max-width: 1160px) {
+  .sizes .bar div:has(:nth-child(8)) {
+    padding-inline: 0.9rem;
+    mask-image: linear-gradient(90deg, transparent, #000 0.9rem calc(100% - 0.9rem), transparent);
+  }
+}
+
+@media (max-width: 860px) {
+  .inner,
+  .crumbs + .inner {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 1.6rem 1.25rem 2rem;
+  }
+
+  .crumbs + .inner {
+    padding-top: 1.25rem;
+  }
+
+  /* One column: the search for another drink moves below the result. */
+  .intro {
+    display: contents;
+  }
+
+  .search.otherSearch {
+    order: 1;
+    margin-top: 1.75rem;
+  }
+
+  .intro h1 {
+    margin-bottom: 0.8rem;
+  }
+
+  :where(.intro > p) {
+    font-size: 1rem;
+  }
+
+  .search {
+    margin-top: 1.1rem;
+  }
+
+  .sizes {
+    align-self: flex-start;
+    margin-block: 0 1.6rem;
+    padding-top: 1rem;
+  }
+
+  .sizes p {
+    margin-bottom: 0.4rem;
+  }
+
+  .bar button {
+    min-height: 2.75rem;
+  }
+
+  .sizes .bar div:has(:nth-child(5)) {
+    padding-inline: 0.9rem;
+    mask-image: linear-gradient(90deg, transparent, #000 0.9rem calc(100% - 0.9rem), transparent);
+  }
+
+  .sizes .bar div:has(:nth-child(8)) button {
+    padding-inline: 0.7rem;
+    font-size: 1rem;
+  }
+}

@@ -11,7 +11,8 @@
 .page h2,
 .page h3 {
   margin: 0;
-  font-weight: 750;
+  font-family: var(--font-display, inherit);
+  font-weight: var(--heading-weight, 750);
 }
 
 .page h1 {
@@ -46,14 +47,13 @@
   box-shadow: var(--card-shadow);
 }
 
-/* Home hero */
-.homeHero {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  gap: 3.5rem;
-  align-items: center;
-  padding: 4rem 0 3rem;
+/* Pages whose headings use the display font. The clip keeps the 100vw band below from adding a sideways scroll next to a visible scrollbar. */
+.displayPage {
+  --heading-weight: 620;
+  overflow-x: clip;
 }
+
+/* Home hero */
 
 .heroMeta {
   margin: 1rem 0 0;
@@ -61,196 +61,16 @@
   font-size: 0.8rem;
 }
 
-.showcase {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  min-height: 25rem;
-  padding: 1.6rem;
-  overflow: hidden;
-  border-radius: 28px;
-  background: radial-gradient(120% 90% at 100% 0%, #2c5a4a 0%, var(--moss) 45%, var(--moss-deep) 100%);
-  color: #f5f8f2;
-  box-shadow: 0 40px 80px -40px rgba(22, 51, 40, 0.65);
-  transform: rotate(-1.5deg);
-  transition: transform 200ms ease;
-}
 
-.showcase:hover {
-  transform: rotate(0deg) translateY(-2px);
-}
-
-.showcase::after {
-  content: "";
-  position: absolute;
-  right: -5rem;
-  bottom: -6rem;
-  width: 16rem;
-  height: 16rem;
-  border: 1px solid rgba(216, 243, 106, 0.35);
-  border-radius: 50%;
-}
-
-.showcaseTop {
-  display: flex;
-  justify-content: space-between;
-  padding-bottom: 0.9rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
-  color: #cfe0d4;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.showcaseBrand {
-  margin-top: 1.4rem;
-  color: #b9d4c3;
-  font-size: 0.85rem;
-  font-weight: 700;
-}
-
-.showcaseName {
-  font-size: 1.7rem;
-  font-weight: 500;
-}
-
-.showcaseValue {
-  display: flex;
-  align-items: baseline;
-  gap: 0.6rem;
-  margin-top: auto;
-  font-size: clamp(5rem, 10vw, 7.5rem);
-  font-weight: 800;
-  line-height: 0.85;
-  letter-spacing: -0.06em;
-}
-
-.showcaseValue small {
-  color: #d1e3d7;
-  font-size: 1rem;
-  font-weight: 700;
-  letter-spacing: 0;
-}
-
-.showcaseFoot {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  justify-content: space-between;
-  padding-top: 0.9rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.16);
-  font-size: 0.88rem;
-  font-weight: 700;
-}
-
-.showcaseFoot span:last-child {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-}
-
-.cubes {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  max-width: 22rem;
-  margin: 1.1rem 0;
-}
-
-.cubes i {
-  width: 16px;
-  height: 16px;
-  border-radius: 4px;
-  background: var(--lime);
-  box-shadow: inset 2px 2px 0 rgba(255, 255, 255, 0.35);
-}
-
-/* Search */
-.search {
-  position: relative;
-  max-width: 36rem;
-  margin-top: 2rem;
-}
-
-.searchField {
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
-  height: 4rem;
-  padding: 0 1.3rem;
-  border: 1px solid var(--hair);
-  border-radius: 999px;
-  background: var(--mist);
-  box-shadow: var(--card-shadow);
-  transition: box-shadow 150ms ease, border-color 150ms ease;
-}
-
-.searchField input {
-  flex: 1;
-  min-width: 0;
-  border: 0;
-  outline: none;
-  background: transparent;
-  color: var(--ink);
-  font-size: 1.08rem;
-}
-
-.searchField:focus-within {
-  border-color: var(--ink);
-  box-shadow: 0 0 0 5px var(--band-free), var(--card-shadow);
-}
-
-.searchResults {
-  position: absolute;
-  z-index: 20;
-  top: calc(100% + 0.5rem);
-  left: 0;
-  right: 0;
-  margin: 0;
-  padding: 0.4rem;
-  list-style: none;
-  border: 1px solid var(--hair);
-  border-radius: 20px;
-  background: var(--mist);
-  box-shadow: 0 30px 60px -20px rgba(23, 32, 29, 0.3);
-}
-
-.searchResults a {
-  display: grid;
-  grid-template-columns: 1fr auto auto;
-  align-items: center;
-  gap: 0.9rem;
-  padding: 0.65rem 0.8rem;
-  border-radius: 14px;
-}
-
-.searchResults a:hover,
-.searchResults a:focus-visible {
-  background: var(--paper);
-}
-
-.searchResults strong,
 .compactList strong {
   display: block;
   font-size: 0.95rem;
 }
 
-.searchResults small,
 .compactList small {
   display: block;
   color: var(--slate);
   font-size: 0.78rem;
-}
-
-.searchValue {
-  text-align: right;
-}
-
-.searchEmpty {
-  padding: 0.8rem;
-  color: var(--slate);
-  font-size: 0.9rem;
 }
 
 /* Level badge: the text label carries the meaning, color only supports it */
@@ -315,90 +135,6 @@
   margin: -0.6rem 0 1.4rem;
   color: var(--slate);
   font-size: 0.95rem;
-}
-
-/* Popular cards */
-.popularGrid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.popularCard {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  padding: 1.2rem;
-  border: 1px solid var(--hair);
-  border-radius: 22px;
-  background: var(--mist);
-  box-shadow: var(--card-shadow);
-  transition: transform 150ms ease, border-color 150ms ease;
-}
-
-.popularCard:hover {
-  transform: translateY(-3px);
-  border-color: var(--ink);
-}
-
-.popularMeta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  min-height: 1.45rem;
-  color: var(--slate);
-  font-size: 0.82rem;
-  font-weight: 600;
-}
-
-.popularName {
-  margin-top: 0.8rem;
-  font-size: 1.15rem;
-  font-weight: 600;
-}
-
-.popularValue {
-  display: flex;
-  align-items: baseline;
-  gap: 0.4rem;
-  margin-top: 1.6rem;
-  font-size: 2.6rem;
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.05em;
-}
-
-.popularValue small {
-  white-space: nowrap;
-  color: var(--slate);
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0;
-}
-
-.popularBar {
-  height: 6px;
-  margin-top: 1rem;
-  overflow: hidden;
-  border-radius: 999px;
-  background: var(--hair);
-}
-
-.popularBar i {
-  display: block;
-  height: 100%;
-  border-radius: 999px;
-  background: var(--dot);
-}
-
-.popularFoot {
-  margin-top: 0.7rem;
-  color: var(--slate);
-  font-size: 0.8rem;
 }
 
 /* Simple page hero for index and content pages */
@@ -1258,9 +994,6 @@
 }
 
 @media (max-width: 1023px) {
-  .popularGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 
   .articleGrid {
     grid-template-columns: minmax(0, 1fr);
@@ -1291,16 +1024,10 @@
     justify-self: start;
   }
 
-  .homeHero,
   .factHero {
     grid-template-columns: minmax(0, 1fr);
     gap: 2.2rem;
     padding-top: 1.6rem;
-  }
-
-  .showcase {
-    min-height: 20rem;
-    transform: none;
   }
 
   .section {
@@ -1310,30 +1037,6 @@
   .sectionHead {
     flex-direction: column;
     align-items: flex-start;
-  }
-
-  .searchResults a {
-    grid-template-columns: 1fr auto;
-  }
-
-  .searchResults a > :last-child {
-    display: none;
-  }
-
-  .popularGrid {
-    gap: 0.7rem;
-  }
-
-  .popularCard {
-    padding: 1rem;
-  }
-
-  .popularValue {
-    font-size: 2rem;
-  }
-
-  .popularMeta .level {
-    display: none;
   }
 
   .stage {
