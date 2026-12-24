@@ -90,6 +90,7 @@ try {
     assert(!/noindex/i.test(robotsMeta), `${pathname} should be indexable`);
     assert(html.includes(marker), `${pathname} is missing its unique editorial marker`);
     assert(!html.includes('"@type":"FAQPage"'), `${pathname} still emits FAQPage structured data`);
+    assert(!html.includes('"@type":"Product"'), `${pathname} emits Product structured data without an offer, review or rating`);
   }
 
   const featuredBrandChecks = [
