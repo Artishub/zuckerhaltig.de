@@ -41,7 +41,7 @@ Short videos live in `video/` (separate Remotion package, excluded from the app 
 - `/de/eistee-zucker` and `/de/energy-drinks-zucker` redirect to their Wissen articles, which include the category product list.
 
 **Drink detail page:** `app/[locale]/getraenke/[drinkId]/page.tsx`.
-- Allowlisted drinks additionally get hand-written notes, a variant comparison and FAQ from `lib/content/featured-drinks.ts`, plus Product JSON-LD. Notes only state facts the page does not already show.
+- Allowlisted drinks additionally get hand-written notes, a variant comparison and FAQ from `lib/content/featured-drinks.ts`. No Product JSON-LD: without an offer, review or rating Google reports it as invalid. Notes only state facts the page does not already show.
 - The seed holds source data only. Derived values (package sugar, cubes, kcal, calculation text) and FAQ are computed at build time; `validate:data` rejects `computed`/`faq` fields in the seed.
 - Under the main number: drawn cubes (`components/sugar-cubes-graphic.tsx`), the share of the DGE 50 g orientation (`dgeSugarConsensusUrl` in `lib/sugar-context.ts`), and the block "Weniger Zucker, gleicher Geschmack" (`swapAlternatives` + `components/swap-calculator.tsx`). Each swap card has a `data-buy-slot` for a later, labelled purchase link.
 - `stagePageIds` in the page lists drinks whose top is the sugar stage (`components/sugar-stage.tsx`, also on the homepage; numbers from `lib/stage-drinks.ts`, drawing in `lib/sugar-wall.ts`). Pilot: `coca-cola-classic-500`.
@@ -58,7 +58,7 @@ Short videos live in `video/` (separate Remotion package, excluded from the app 
 - Google Analytics loads only after consent (`components/cookie-consent.tsx`, footer link „Cookie-Einstellungen“). Keep `app/[locale]/datenschutz/page.tsx` in sync when tracking changes.
 
 **Content:**
-- `lib/content/articles.ts` holds the Wissen articles (with FAQ and sources).
+- `lib/content/articles.ts` holds the Wissen articles (with FAQ and sources) and `articleTopics`, the grouping on `/de/wissen` (a test checks that every article is listed once). Tables and calculators inside an article live in `components/article-blocks.tsx`, keyed by slug; values that are not in the drink data (beer, wine, oat drinks, DGE energy intake) are in `lib/content/sourced-values.ts` with their source URL.
 - `lib/featured-brand-pages.ts` and `lib/category-landing-pages.ts` hold the curated brand and category landing pages.
 - `components/drink-explorer.tsx` is the client-side list and filter UI.
 

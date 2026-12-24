@@ -310,10 +310,7 @@ export default async function DrinkDetailPage({ params }: PageProps) {
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify([
-              breadcrumbJsonLd(drink),
-              ...(isPublicDrink ? [productJsonLd(drink, brandName, categoryName)] : []),
-            ]),
+            __html: JSON.stringify(breadcrumbJsonLd(drink)),
           }}
         />
       </div>
@@ -609,32 +606,6 @@ function breadcrumbJsonLd(drink: Drink) {
       position: index + 1,
       ...crumb,
     })),
-  };
-}
-
-function productJsonLd(drink: Drink, brandName: string, categoryName: string) {
-  const properties = [
-    {
-      "@type": "PropertyValue",
-      name: "Zucker pro 100 ml",
-      value: `${formatNumber(drink.sugarPer100Ml)} g`,
-    },
-    ...(drink.sizeMl && totalSugarGrams(drink) !== null ? [{
-      "@type": "PropertyValue",
-      name: "Zucker pro Packung",
-      value: `${formatNumber(totalSugarGrams(drink)!)} g`,
-    }] : []),
-  ];
-
-  return {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    name: `${drink.name} ${sizeLabel(drink)}`,
-    description: metaDescription(drink, brandName, productFamilyDrinks(drink)),
-    category: categoryName,
-    brand: { "@type": "Brand", name: brandName },
-    url: `${siteUrl}/de/getraenke/${canonicalPackageDrinkId(drink)}`,
-    additionalProperty: properties,
   };
 }
 
