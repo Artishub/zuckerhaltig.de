@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { PageHero } from "@/components/seo-drink-list";
 import { SugarCalculator } from "@/components/sugar-calculator";
 import { pageMetadata, siteUrl } from "@/lib/site";
@@ -30,6 +31,14 @@ export default function SugarCalculatorPage() {
         <section className="mt-16">
           <h2 className="text-[clamp(1.6rem,3vw,2.2rem)] font-[750] leading-tight tracking-[-0.03em]">Die Formel</h2>
           <p className="mt-4 max-w-2xl text-lg leading-8 text-slate">Zucker pro 100 ml × Füllmenge ÷ 100 ergibt den Zucker in der ganzen Packung. Der Rechner rundet auf eine Nachkommastelle.</p>
+        </section>
+
+        <section className="mt-16">
+          <h2 className="text-[clamp(1.6rem,3vw,2.2rem)] font-[750] leading-tight tracking-[-0.03em]">Gramm, Milliliter und Löffel</h2>
+          <p className="mt-4 max-w-2xl text-lg leading-8 text-slate">
+            Backrezept oder Etikett in anderen Einheiten? <Link href="/de/wissen/zuckerwuerfel-als-orientierung" className="font-semibold text-ink underline underline-offset-4">Gramm Zucker in ml, Teelöffel und Würfel umrechnen</Link>.
+            Ob das Ergebnis viel ist, zeigt der <Link href="/de/wissen/wie-viel-zucker-am-tag" className="font-semibold text-ink underline underline-offset-4">Tagesrechner mit der Obergrenze nach Alter</Link>.
+          </p>
         </section>
 
         <section className="mt-16">

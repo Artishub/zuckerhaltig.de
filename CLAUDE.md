@@ -57,7 +57,7 @@ Short videos live in `video/` (separate Remotion package, excluded from the app 
 - Google Analytics loads only after consent (`components/cookie-consent.tsx`, footer link „Cookie-Einstellungen“). Keep `app/[locale]/datenschutz/page.tsx` in sync when tracking changes.
 
 **Content:**
-- `lib/content/articles.ts` holds the Wissen articles (with FAQ and sources).
+- `lib/content/articles.ts` holds the Wissen articles (with FAQ and sources) and `articleTopics`, the grouping on `/de/wissen` (a test checks that every article is listed once). Tables and calculators inside an article live in `components/article-blocks.tsx`, keyed by slug; values that are not in the drink data (beer, wine, oat drinks, DGE energy intake) are in `lib/content/sourced-values.ts` with their source URL.
 - `lib/featured-brand-pages.ts` and `lib/category-landing-pages.ts` hold the curated brand and category landing pages.
 - `components/drink-explorer.tsx` is the client-side list and filter UI.
 

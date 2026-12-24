@@ -5,12 +5,14 @@ import { articleSnippet } from "@/lib/search-snippets";
 import { per100Benchmarks } from "@/lib/sugar-benchmarks";
 import { lowSugarMaxPer100Ml, whoDailyLimitGrams } from "@/lib/sugar-context";
 import { notFound } from "next/navigation";
+import { articleBlocks } from "@/components/article-blocks";
 import { DrinkRows } from "@/components/seo-drink-list";
 import { articleBySlug, articles } from "@/lib/content/articles";
 import { calculatePackageSugar, drinks, sugarCubes, totalSugarGrams, type Drink } from "@/lib/data/drinks";
 import { averageSugar, drinksByCategory, formatNumber } from "@/lib/seo-drinks";
 import { SortableDrinkRows } from "@/components/sortable-drink-list";
 import { pageMetadata, siteUrl } from "@/lib/site";
+import { keepUnits } from "@/lib/keep-units";
 import { drinkPageHref } from "@/lib/page-routing";
 
 type Props = {
@@ -45,12 +47,13 @@ export default async function ArticlePage({ params }: Props) {
   if (!article) notFound();
   const comparison = articleComparison(article.slug);
   const lead = articleSnippet(article.slug)?.lead ?? article.description;
+  const { Top, Bottom } = articleBlocks[article.slug] ?? {};
 
   return (
     <main className="mx-auto max-w-3xl px-5 pb-24 pt-12 md:pt-16">
       <p className="text-sm font-medium text-slate">{article.minutes} Minuten Lesezeit</p>
       <h1 className="mt-3 text-[clamp(2.2rem,4.6vw,3.4rem)] font-[750] leading-[1.04] tracking-[-0.04em] [text-wrap:balance]">{article.title}</h1>
-      <p className="mt-5 text-lg leading-8 text-slate">{lead}</p>
+      <p className="mt-5 text-lg leading-8 text-slate">{keepUnits(lead)}</p>
       {article.updatedAt && <p className="mt-3 text-sm text-slate">Aktualisiert am {formatArticleDate(article.updatedAt)}</p>}
       {article.image && (
         <div className="mt-8 overflow-hidden rounded-lg border border-hair bg-mist shadow-card">
@@ -68,6 +71,7 @@ export default async function ArticlePage({ params }: Props) {
       {article.slug === "cola-zucker-pro-100ml" && <ColaAnswer />}
       {article.slug === "cola-zero-light-und-klassisch" && <ZeroLightAnswer />}
       {article.slug === "energy-drinks-zucker-vergleichen" && <EnergyCans />}
+      {Top && <Top />}
       {article.quickAnswer && (
         <section className="mt-8 rounded-lg border border-hair bg-mist p-6 shadow-card">
           <p className="text-sm font-semibold text-slate">Kurzantwort</p>
@@ -89,7 +93,7 @@ export default async function ArticlePage({ params }: Props) {
       {!!article.body.length && (
         <div className="mt-10 space-y-5 border-t border-ash pt-8 text-lg leading-8 text-ink">
           {article.body.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
+            <p key={paragraph}>{keepUnits(paragraph)}</p>
           ))}
         </div>
       )}
@@ -100,12 +104,13 @@ export default async function ArticlePage({ params }: Props) {
             <section key={section.heading}>
               <h2 className="text-[1.6rem] font-[750] leading-tight tracking-[-0.03em]">{section.heading}</h2>
               <div className="mt-4 space-y-5 text-lg leading-8 text-ink">
-                {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                {section.paragraphs.map((paragraph) => <p key={paragraph}>{keepUnits(paragraph)}</p>)}
               </div>
             </section>
           ))}
         </div>
       )}
+      {Bottom && <Bottom />}
       {article.slug === "cola-zucker-pro-100ml" && <ColaComparison />}
       {articleCategoryLists[article.slug] && <CategoryProductList {...articleCategoryLists[article.slug]} />}
       {!!article.faq?.length && (
@@ -115,7 +120,7 @@ export default async function ArticlePage({ params }: Props) {
             {article.faq.map((item) => (
               <article key={item.question} className="py-5">
                 <h3 className="font-semibold">{item.question}</h3>
-                <p className="mt-2 leading-7 text-slate">{item.answer}</p>
+                <p className="mt-2 leading-7 text-slate">{keepUnits(item.answer)}</p>
               </article>
             ))}
           </div>
@@ -431,7 +436,6 @@ function articleComparison(slug: string) {
 function metaTitle(slug: string, fallback: string) {
   const titles: Record<string, string> = {
     "zucker-pro-100ml-verstehen": "Zucker pro 100 ml: Was ist viel?",
-    "zuckerwuerfel-als-orientierung": "Zuckerwürfel in Getränken: Cola, Fanta, Sprite und Red Bull",
     "cola-zucker-pro-100ml": "Cola Zucker: Wie viel steckt in 100 ml, 500 ml und 1 Liter?",
     "cola-zero-light-und-klassisch": "Cola Zero oder Light: Unterschied beim Zucker im Vergleich",
     "energy-drinks-zucker-vergleichen": "Energy Drink Zucker: Red Bull, Monster und 500-ml-Dosen",
@@ -451,7 +455,6 @@ function metaDescription(slug: string, fallback: string) {
     "zucker-pro-100ml-verstehen": "Zucker pro 100 ml verstehen: Cola, Eistee, Energy Drinks, Saft und Limo fair vergleichen. Mit Beispielrechnung für Packung, Portion und Zuckerwürfel.",
     "eistee-zucker-im-alltag": "Wie viel Zucker hat Eistee? Pfirsich, Zitrone und große Flaschen nach Zucker pro 100 ml, Packungsgröße und Zuckerwürfeln im Alltag einordnen.",
     "packungsgroesse-entscheidet": "Zucker pro Flasche berechnen: warum 250 ml, 330 ml, 500 ml und 1 Liter bei gleichem 100-ml-Wert sehr unterschiedliche Mengen ergeben.",
-    "zuckerwuerfel-als-orientierung": "Zuckerwürfel in Getränken berechnen: Gramm Zucker durch 3 teilen und Cola, Saft, Eistee oder Energy Drinks schneller einschätzen.",
   };
 
   const description = descriptions[slug] ?? fallback;
@@ -462,8 +465,50 @@ function metaDescription(slug: string, fallback: string) {
 
 function relatedLinks(slug: string) {
   const links: Record<string, { href: string; label: string; description: string }[]> = {
+    "wie-viel-zucker-am-tag": [
+      { href: "/de/wissen/zuckerwuerfel-als-orientierung", label: "Zucker umrechnen", description: "Gramm in Würfel, Teelöffel, Esslöffel und Milliliter." },
+      { href: "/de/wissen/zucker-pro-100ml-verstehen", label: "Zucker pro 100 ml: Was ist viel?", description: "Ab wann ein Getränk zuckerfrei oder zuckerarm heißen darf." },
+      { href: "/de/wissen/saft-ist-nicht-automatisch-zuckerarm", label: "Zucker in Saft", description: "Orangensaft, Apfelsaft und Traubensaft neben Cola." },
+      { href: "/de/rankings/zuckerarme-softdrinks", label: "Zuckerarme Softdrinks", description: "Limonaden und Colas mit wenig Zucker, sortiert." },
+    ],
+    "cola-kalorien": [
+      { href: "/de/wissen/cola-zucker-pro-100ml", label: "Zucker in Cola", description: "Coca-Cola, Pepsi und weitere Colas pro Dose, Flasche und Liter." },
+      { href: "/de/rankings/kalorien-getraenke", label: "Kalorien in Getränken", description: "Alle Getränke der Datenbank nach Kalorien sortiert." },
+      { href: "/de/wissen/cola-zero-light-und-klassisch", label: "Cola Light und Cola Zero", description: "Unterschied bei Rezeptur, Süßstoffen und Koffein." },
+      { href: "/de/wissen/bier-zucker", label: "Zucker in Bier", description: "Pils, Radler, Malzbier und alkoholfreies Bier im Vergleich." },
+    ],
+    "bier-zucker": [
+      { href: "/de/wissen/wein-sekt-zucker", label: "Zucker in Wein und Sekt", description: "Was trocken, halbtrocken, lieblich und brut in Gramm bedeuten." },
+      { href: "/de/wissen/cola-kalorien", label: "Kalorien in Cola", description: "Pro Glas, Dose und Flasche, dazu Pepsi, Spezi und Cola Zero." },
+      { href: "/de/wissen/wie-viel-zucker-am-tag", label: "Wie viel Zucker am Tag?", description: "Obergrenze nach Alter und Tagesrechner für Getränke." },
+      { href: "/de/wissen/apfelschorle-zucker", label: "Zucker in Apfelschorle", description: "Marken im Vergleich und eine Tabelle zum Selbermischen." },
+    ],
+    "wein-sekt-zucker": [
+      { href: "/de/wissen/bier-zucker", label: "Zucker in Bier", description: "Pils, Radler, Malzbier und alkoholfreies Bier im Vergleich." },
+      { href: "/de/wissen/saft-ist-nicht-automatisch-zuckerarm", label: "Zucker in Saft", description: "Orangensaft, Apfelsaft und Traubensaft neben Cola." },
+      { href: "/de/wissen/wie-viel-zucker-am-tag", label: "Wie viel Zucker am Tag?", description: "Obergrenze nach Alter und Tagesrechner für Getränke." },
+    ],
+    "hafermilch-zucker": [
+      { href: "/de/getraenke/muellermilch-schoko-400", label: "Müllermilch Schoko", description: "Zucker und Nährwerte der 400-ml-Flasche." },
+      { href: "/de/wissen/wie-viel-zucker-am-tag", label: "Wie viel Zucker am Tag?", description: "Obergrenze nach Alter und Tagesrechner für Getränke." },
+      { href: "/de/wissen/getraenkeetiketten-naehrwerttabelle-verstehen", label: "Getränkeetiketten lesen", description: "Nährwerttabelle, Portionsgrößen und Zutaten richtig einordnen." },
+      { href: "/de/zuckersteuer", label: "Zuckersteuer 2028", description: "Welche Getränke betroffen sind und welche ausgenommen." },
+    ],
+    "apfelschorle-zucker": [
+      { href: "/de/kategorien/schorle", label: "Alle Schorlen", description: "Apfel, Rhabarber und weitere Sorten nach Zucker pro 100 ml." },
+      { href: "/de/wissen/saft-ist-nicht-automatisch-zuckerarm", label: "Zucker in Saft", description: "Orangensaft, Apfelsaft und Traubensaft neben Cola." },
+      { href: "/de/getraenke/lift-apfelschorle-1250", label: "Lift Apfelschorle", description: "Zucker und Nährwerte aller Flaschengrößen." },
+      { href: "/de/zuckersteuer", label: "Zuckersteuer und Schorle", description: "Wann Schorle ausgenommen ist und wann nicht." },
+    ],
+    "zuckerwuerfel-als-orientierung": [
+      { href: "/de/zuckerrechner", label: "Zucker pro Flasche berechnen", description: "Zucker pro 100 ml und Packungsgröße selbst eingeben." },
+      { href: "/de/wissen/wie-viel-zucker-am-tag", label: "Wie viel Zucker am Tag?", description: "Obergrenze nach Alter und Tagesrechner für Getränke." },
+      { href: "/de/wissen/cola-zucker-pro-100ml", label: "Zucker in Cola", description: "Coca-Cola, Pepsi und weitere Colas pro Dose, Flasche und Liter." },
+    ],
     "bekannte-softdrinks-im-zuckervergleich": [
       { href: "/de/zuckersteuer", label: "Zuckersteuer-Rechner 2028", description: "Welcher Steuersatz auf Cola, Fanta, Sprite und Spezi kommt." },
+      { href: "/de/wissen/apfelschorle-zucker", label: "Zucker in Apfelschorle", description: "Marken im Vergleich und eine Tabelle zum Selbermischen." },
+      { href: "/de/wissen/wie-viel-zucker-am-tag", label: "Wie viel Zucker am Tag?", description: "Obergrenze nach Alter und Tagesrechner für Getränke." },
       { href: "/de/wissen/cola-zucker-pro-100ml", label: "Zucker in Cola", description: "Coca-Cola, Pepsi und weitere Colas pro Dose, Flasche und Liter." },
       { href: "/de/marken/fanta", label: "Fanta-Sorten im Überblick", description: "Fanta Orange und alle weiteren Sorten nach Zucker pro 100 ml." },
       { href: "/de/marken/sprite", label: "Sprite-Sorten im Überblick", description: "Sprite, Zero Sugar und Mint Chill nach Zucker pro 100 ml." },
@@ -473,6 +518,8 @@ function relatedLinks(slug: string) {
       { href: "/de/wissen/getraenkeetiketten-naehrwerttabelle-verstehen", label: "Getränkeetiketten lesen", description: "Nährwerttabelle, Portionsgrößen und Zutaten richtig einordnen." },
     ],
     "zucker-pro-100ml-verstehen": [
+      { href: "/de/wissen/wie-viel-zucker-am-tag", label: "Wie viel Zucker am Tag?", description: "Obergrenze nach Alter und Tagesrechner für Getränke." },
+      { href: "/de/wissen/zuckerwuerfel-als-orientierung", label: "Zucker umrechnen", description: "Gramm in Würfel, Teelöffel, Esslöffel und Milliliter." },
       { href: "/de/getraenke", label: "Getränke nach Zucker sortieren", description: "Vergleiche alle Produkte direkt nach Zucker pro 100 ml." },
       { href: "/de/zuckerrechner", label: "Zucker pro Flasche berechnen", description: "Zuckerwert und Füllmenge direkt umrechnen." },
       { href: "/de/wissen/getraenkeetiketten-naehrwerttabelle-verstehen", label: "Getränkeetiketten lesen", description: "Wie du Zuckerangaben auf Etiketten sicher einordnest." },
@@ -490,6 +537,7 @@ function relatedLinks(slug: string) {
       { href: "/de/rankings/zuckerfreie-getraenke", label: "Zuckerfreie Getränke", description: "Alle Getränke mit höchstens 0,5 g Zucker pro 100 ml." },
     ],
     "cola-zucker-pro-100ml": [
+      { href: "/de/wissen/cola-kalorien", label: "Kalorien in Cola", description: "Pro Glas, Dose und Flasche, dazu Pepsi, Spezi und Cola Zero." },
       { href: "/de/zuckersteuer", label: "Zuckersteuer auf Cola", description: "Wie viel Steuer auf eine Flasche Cola kommt, mit Rechner." },
       { href: "/de/marken/coca-cola", label: "Coca-Cola-Produkte", description: "Classic, Zero und weitere Varianten nach Zucker pro 100 ml vergleichen." },
       { href: "/de/marken/pepsi", label: "Pepsi-Produkte", description: "Pepsi Original, Zero Zucker und Cherry im Zuckervergleich." },
@@ -502,14 +550,15 @@ function relatedLinks(slug: string) {
     "saft-ist-nicht-automatisch-zuckerarm": [
       { href: "/de/zuckersteuer", label: "Zuckersteuer und Saft", description: "Reiner Saft ist ausgenommen, Nektar nicht." },
       { href: "/de/kategorien/juice", label: "Säfte vergleichen", description: "Saft, Nektar und Fruchtsaftgetränke nach Zucker einordnen." },
-      { href: "/de/getraenke/granini-trinkgenuss-orange-1000", label: "granini Trinkgenuss Orange", description: "Ein Beispiel für Zuckerwerte in Saftprodukten." },
+      { href: "/de/wissen/apfelschorle-zucker", label: "Zucker in Apfelschorle", description: "Marken im Vergleich und eine Tabelle zum Selbermischen." },
+      { href: "/de/wissen/wie-viel-zucker-am-tag", label: "Wie viel Zucker am Tag?", description: "Obergrenze nach Alter und Tagesrechner für Getränke." },
     ],
     "eistee-zucker-im-alltag": [
       { href: "/de/zuckersteuer", label: "Zuckersteuer auf Eistee", description: "Welche Eistees über 5, 7 oder 9 g Zucker pro 100 ml liegen." },
       { href: "/de/marken/fuze-tea", label: "Fuze Tea vergleichen", description: "Sorten und Packungsgrößen der Marke nach Zucker ansehen." },
       { href: "/de/wissen/packungsgroesse-entscheidet", label: "Packungsgröße prüfen", description: "Warum große Flaschen trotz moderater 100-ml-Werte relevant sind." },
-      { href: "/de/wissen/kombucha-probiotische-getraenke-zucker", label: "Kombucha & Zucker", description: "Wie viel Zucker in fermentierten Getränken und Kombucha steckt." },
-      { href: "/de/wissen/mocktails-alkoholfreie-cocktails-wenig-zucker", label: "Mocktails mit wenig Zucker", description: "Alkoholfreie Alternativen mit niedrigem Zuckergehalt." },
+      { href: "/de/wissen/apfelschorle-zucker", label: "Zucker in Apfelschorle", description: "Marken im Vergleich und eine Tabelle zum Selbermischen." },
+      { href: "/de/wissen/wie-viel-zucker-am-tag", label: "Wie viel Zucker am Tag?", description: "Obergrenze nach Alter und Tagesrechner für Getränke." },
     ],
     "packungsgroesse-entscheidet": [
       { href: "/de/zuckerrechner", label: "Zucker pro Flasche berechnen", description: "Zucker pro 100 ml und Packungsgröße selbst eingeben." },

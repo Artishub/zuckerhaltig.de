@@ -12,6 +12,7 @@ export type AnalyticsEvent =
   | "header_search_select"
   | "header_search_submit"
   | "home_search_select"
+  | "daily_sugar_add"
   | "compare_share"
   | "tax_calculator_select"
   | "sugar_calculator_share";

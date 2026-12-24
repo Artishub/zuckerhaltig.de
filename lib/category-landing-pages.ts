@@ -5,6 +5,7 @@ export type CategoryLandingPage = {
   editorial: {
     title: string;
     paragraphs: string[];
+    article?: { href: string; label: string };
   };
 };
 
@@ -79,6 +80,7 @@ export const categoryLandingPages: CategoryLandingPage[] = [
         "Fruchtsaftgetränke sind nicht dasselbe wie reiner Saft. Für den Vergleich bleibt deshalb die Kategorie sichtbar.",
         "Der Saftanteil und der Nährwert sind zwei verschiedene Angaben. Der Zuckerwert wird aus der Nährwerttabelle übernommen, nicht aus dem Produktnamen abgeleitet.",
       ],
+      article: { href: "/de/wissen/saft-ist-nicht-automatisch-zuckerarm", label: "Zucker in Orangensaft, Apfelsaft und Traubensaft" },
     },
   },
   {
@@ -89,6 +91,7 @@ export const categoryLandingPages: CategoryLandingPage[] = [
       paragraphs: [
         "Schorle ist Saft mit Wasser, aber das Verhältnis ist nicht bei jedem Produkt gleich. Die konkrete Nährwertangabe bleibt deshalb der Maßstab.",
       ],
+      article: { href: "/de/wissen/apfelschorle-zucker", label: "Zucker in Apfelschorle nach Marke und Mischung" },
     },
   },
   {
