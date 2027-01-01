@@ -82,11 +82,23 @@ export function highestSugarDrinks(limit: number) {
     .slice(0, limit);
 }
 
-export function sugarFreeDrinks(limit: number) {
+export function sugarFreeDrinks() {
   return uniqueProductRepresentatives(drinks)
     .filter((drink) => drink.sugarPer100Ml <= 0.5)
-    .sort((a, b) => brandName(a).localeCompare(brandName(b), "de") || a.name.localeCompare(b.name, "de"))
-    .slice(0, limit);
+    .sort((a, b) => brandName(a).localeCompare(brandName(b), "de") || a.name.localeCompare(b.name, "de"));
+}
+
+const sugarFreeGroupList = [
+  { id: "cola", title: "Cola ohne Zucker", label: "Cola", categoryIds: ["cola"] },
+  { id: "cola-mix", title: "Spezi und Cola-Mix ohne Zucker", label: "Cola-Mix", categoryIds: ["cola-mix"] },
+  { id: "limonade", title: "Limonade und Mixgetränke ohne Zucker", label: "Limonade", categoryIds: ["lemon-lime", "orange-limo", "softdrink"] },
+  { id: "eistee", title: "Eistee und Mate ohne Zucker", label: "Eistee und Mate", categoryIds: ["iced-tea", "mate"] },
+  { id: "energy", title: "Energy Drinks ohne Zucker", label: "Energy Drinks", categoryIds: ["energy"] },
+];
+
+export function sugarFreeGroups() {
+  const all = sugarFreeDrinks();
+  return sugarFreeGroupList.map((group) => ({ ...group, drinks: all.filter((drink) => group.categoryIds.includes(drink.categoryId)) }));
 }
 
 export function lowSugarSoftDrinks(limit: number) {
